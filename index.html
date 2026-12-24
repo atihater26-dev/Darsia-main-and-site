@@ -126,6 +126,107 @@
 .mobile-show{display:none}
 @media (max-width:860px){.mobile-show{display:inline-flex}}
 
+
+    /* Sieve tiles: staggered entrance + 3D hover + click pop */
+    .sieve-cell{
+      position:relative;overflow:hidden;border-radius:10px;padding:9px 4px;text-align:center;
+      font-family:var(--font);font-size:13px;cursor:pointer;
+      border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);
+      transition:transform .22s cubic-bezier(.34,1.56,.64,1), background .22s ease, border-color .22s ease, box-shadow .22s ease;
+      animation:sieveIn .34s cubic-bezier(.34,1.56,.64,1) backwards;
+      animation-delay:var(--d,0ms);
+      backdrop-filter:blur(2px);
+    }
+    .sieve-cell.prime{
+      background:linear-gradient(145deg,rgba(126,224,196,.20),rgba(126,224,196,.06));
+      border-color:rgba(126,224,196,.42);color:var(--text);font-weight:800;
+      box-shadow:0 3px 12px rgba(126,224,196,.10);
+    }
+    .sieve-cell.prime::before{
+      content:"";position:absolute;top:3px;left:3px;width:5px;height:5px;border-radius:50%;
+      background:var(--gold);box-shadow:0 0 6px var(--gold);
+    }
+    .sieve-cell.composite{opacity:.62}
+    .sieve-cell.one{opacity:.42;text-decoration:line-through}
+    .sieve-cell:hover{transform:translateY(-4px) perspective(400px) rotateX(10deg) scale(1.07);opacity:1;z-index:2}
+    .sieve-cell.prime:hover{box-shadow:0 8px 20px rgba(126,224,196,.24);border-color:var(--accent)}
+    .sieve-cell:active{transform:scale(.90) !important}
+    .sieve-cell.selected{animation:sievePick .42s cubic-bezier(.34,1.56,.64,1)}
+    @keyframes sieveIn{from{opacity:0;transform:translateY(10px) scale(.75)}to{opacity:1;transform:none}}
+    @keyframes sievePick{0%,100%{transform:scale(1)}45%{transform:scale(1.28) rotate(-6deg)}}
+    body.low-effects .sieve-cell{animation:none !important;transition:none !important}
+    /* ===== Premium menu & interaction motion ===== */
+    .nav button{
+      position:relative;overflow:hidden;
+      transition:transform .24s cubic-bezier(.2,.9,.2,1), background .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .nav button::before{
+      content:"";position:absolute;right:8px;top:50%;width:3px;height:0;border-radius:999px;
+      background:linear-gradient(180deg,var(--accent),var(--gold));
+      transform:translateY(-50%);transition:height .3s cubic-bezier(.34,1.56,.64,1);
+    }
+    .nav button::after{
+      content:"";position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(110deg,transparent 30%,rgba(126,224,196,.10) 50%,transparent 70%);
+      transform:translateX(120%);transition:transform .55s ease;
+    }
+    .nav button:hover{transform:translateX(-5px);background:rgba(126,224,196,.07);color:var(--text)}
+    .nav button:hover::before{height:32%}
+    .nav button:hover::after{transform:translateX(-120%)}
+    .nav button.active{
+      background:linear-gradient(270deg,rgba(126,224,196,.16),rgba(126,224,196,.04));
+      border-color:rgba(126,224,196,.30);color:var(--text);font-weight:700;
+      box-shadow:0 6px 20px rgba(126,224,196,.09);
+    }
+    .nav button.active::before{height:62%}
+    .nav .ic{
+      display:inline-grid;place-items:center;border-radius:10px;
+      transition:transform .34s cubic-bezier(.34,1.56,.64,1), background .25s ease, box-shadow .25s ease;
+    }
+    .nav button:hover .ic{transform:scale(1.2) rotate(-7deg)}
+    .nav button.active .ic{background:rgba(126,224,196,.15);box-shadow:0 0 0 1px rgba(126,224,196,.24);transform:scale(1.1)}
+    .nav-enter{animation:navIn .42s cubic-bezier(.2,.9,.2,1)}
+    @keyframes navIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+    .menu-pop .ic{animation:icPop .44s cubic-bezier(.34,1.56,.64,1)}
+    @keyframes icPop{0%{transform:scale(1)}45%{transform:scale(1.32) rotate(-9deg)}100%{transform:scale(1.1)}}
+
+    .mobile-dock button{position:relative;overflow:hidden;transition:transform .26s cubic-bezier(.34,1.56,.64,1), background .25s ease, color .25s ease}
+    .mobile-dock button::after{
+      content:"";position:absolute;bottom:3px;left:50%;width:0;height:3px;border-radius:999px;
+      background:linear-gradient(90deg,var(--accent),var(--gold));
+      transform:translateX(-50%);transition:width .3s cubic-bezier(.34,1.56,.64,1);
+    }
+    .mobile-dock button span{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+    .mobile-dock button:hover{transform:translateY(-2px);background:rgba(126,224,196,.07);color:var(--text)}
+    .mobile-dock button:hover span{transform:translateY(-2px) scale(1.12)}
+    .mobile-dock button.active{background:rgba(126,224,196,.14);color:var(--text);transform:translateY(-3px)}
+    .mobile-dock button.active::after{width:22px}
+    .mobile-dock button.active span{color:var(--accent)}
+    .mobile-dock .menu-pop span{animation:dockPop .42s cubic-bezier(.34,1.56,.64,1)}
+    @keyframes dockPop{0%{transform:scale(1)}45%{transform:translateY(-6px) scale(1.3)}100%{transform:none}}
+
+    .icon-btn:hover{transform:translateY(-2px) rotate(-4deg)}
+    .icon-btn.spin-once{animation:iconSpin .5s cubic-bezier(.34,1.56,.64,1)}
+    @keyframes iconSpin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.16)}100%{transform:rotate(360deg) scale(1)}}
+    .icon-btn.zap-pop{animation:zapPop .42s cubic-bezier(.34,1.56,.64,1)}
+    @keyframes zapPop{0%,100%{transform:scale(1)}45%{transform:scale(1.24) rotate(8deg)}}
+
+    .quick,.subject,.quiz-card{transition:transform .25s cubic-bezier(.2,.9,.2,1), border-color .25s ease, background .25s ease, box-shadow .25s ease}
+    .quick:hover,.subject:hover,.quiz-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(126,224,196,.10);border-color:rgba(126,224,196,.34)}
+    .quick:active,.subject:active,.quiz-card:active{transform:scale(.97) translateY(0) !important}
+    .page.active{animation:pageIn .34s cubic-bezier(.2,.9,.2,1) both}
+    @keyframes pageIn{from{opacity:0;transform:translateY(12px) scale(.992)}to{opacity:1;transform:none}}
+    .toast.show{animation:toastIn .38s cubic-bezier(.34,1.56,.64,1)}
+    @keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(14px) scale(.94)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+    .bar>i{position:relative;overflow:hidden}
+    .bar>i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);transform:translateX(-100%);animation:barShine 3.4s ease-in-out infinite}
+    @keyframes barShine{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+    .brand .logo{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+    .brand:hover .logo{transform:rotate(-8deg) scale(1.08)}
+    body.low-effects .nav button::after,body.low-effects .bar>i::after{display:none}
+    body.low-effects .nav-enter,body.low-effects .menu-pop,body.low-effects .mobile-dock .menu-pop,
+    body.low-effects .icon-btn.spin-once,body.low-effects .icon-btn.zap-pop,
+    body.low-effects .page.active,body.low-effects .toast.show{animation:none !important}
     @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
     body.low-effects .orbit, body.low-effects .cube{animation:none !important} body.low-effects .cube{transform:rotateX(-18deg) rotateY(-28deg)} body.low-effects *{transition:none !important}
     /* click/interaction animations */
@@ -163,7 +264,7 @@
 <body>
   <div class="app" id="appRoot">
     <header class="topbar no-print">
-      <div class="brand"><div class="logo" aria-hidden="true">🎓</div><div><h1>درسیا</h1><p>دستیار آموزش و آزمون پایه هشتم <span style="opacity:.7;font-size:10px">(نسخه ۵ · آنلاین)</span></p></div></div>
+      <div class="brand"><div class="logo" aria-hidden="true">🎓</div><div><h1>درسیا</h1><p>دستیار آموزش و آزمون پایه هشتم <span style="opacity:.7;font-size:10px">(نسخه ۶ · آنلاین)</span></p></div></div>
       <div class="top-actions">
         <button class="icon-btn" onclick="openSupport()" title="پشتیبانی در ایتا" aria-label="پشتیبانی در ایتا">💬</button>
         <button class="icon-btn" id="btnLow" onclick="toggleLowEffects()" title="حالت سبک" aria-label="حالت سبک">⚡</button>
@@ -501,16 +602,22 @@ function applyTheme(){
   document.documentElement.setAttribute('data-theme', state.theme === 'light' ? 'light' : 'dark');
   $('btnTheme').textContent = state.theme === 'light' ? '🌙' : '☀️';
 }
-function toggleTheme(){ state.theme = state.theme==='light' ? 'dark':'light'; applyTheme(); saveState(); }
+function toggleTheme(){ state.theme = state.theme==='light' ? 'dark':'light'; applyTheme(); saveState(); if(!state.low){ const b=$('btnTheme'); b.classList.remove('spin-once'); void b.offsetWidth; b.classList.add('spin-once'); } }
 function applyLowEffects(){
   document.body.classList.toggle('low-effects', !!state.low);
   $('btnLow').style.borderColor = state.low ? 'rgba(126,224,196,.55)' : '';
 }
-function toggleLowEffects(){ state.low=!state.low; applyLowEffects(); saveState(); toast(state.low?'حالت سبک فعال شد':'حالت معمولی فعال شد'); }
+function toggleLowEffects(){ state.low=!state.low; applyLowEffects(); saveState(); if(!state.low){ const b=$('btnLow'); b.classList.remove('zap-pop'); void b.offsetWidth; b.classList.add('zap-pop'); } toast(state.low?'حالت سبک فعال شد':'حالت معمولی فعال شد'); }
 
 function go(page){
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active', p.id===page));
-  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active', b.dataset.nav===page));
+  document.querySelectorAll('[data-nav]').forEach(b=>{
+    const on = b.dataset.nav===page;
+    b.classList.toggle('active', on);
+    if(on && !state.low){
+      b.classList.remove('menu-pop'); void b.offsetWidth; b.classList.add('menu-pop');
+    }
+  });
   window.scrollTo({top:0, behavior: state.low ? 'auto':'smooth'});
   if(page==='home') renderHome();
   if(page==='library') renderLibrary();
@@ -1017,6 +1124,14 @@ function calcGcdLcm(){
   const g=gcd(a,b), l=lcm(a,b);
   showOut('gcdOut', `برای <b>${a.toLocaleString('fa-IR')}</b> و <b>${b.toLocaleString('fa-IR')}</b>:<br>ب.م.م (بزرگ‌ترین شمارندهٔ مشترک): <b>${g.toLocaleString('fa-IR')}</b><br>ک.م.م (کوچک‌ترین مضرب مشترک): <b>${l.toLocaleString('fa-IR')}</b><br><span class="muted">بررسی: ${g.toLocaleString('fa-IR')} × ${l.toLocaleString('fa-IR')} = ${(g*l).toLocaleString('fa-IR')}</span>`);
 }
+function sievePick(el, num, isP){
+  if(!state.low){ document.querySelectorAll('.sieve-cell.selected').forEach(x=>x.classList.remove('selected')); el.classList.add('selected'); }
+  const n=num.toLocaleString('fa-IR');
+  if(num===1){ toast('۱ نه اول است و نه مرکب'); return; }
+  if(isP){ toast('✔ ' + n + ' عدد اول است (فقط شمارنده‌های ۱ و خودش)'); return; }
+  let d=0; for(let k=2;k*k<=num;k++){ if(num%k===0){ d=k; break; } }
+  toast(n + ' مرکب است' + (d ? ' و بر ' + d.toLocaleString('fa-IR') + ' بخش‌پذیر است' : ''));
+}
 function runSieve(){
   const n=Math.floor(Number($('sieveN').value));
   if(!Number.isFinite(n)||n<2||n>5000){ showOut('sieveOut','لطفاً عددی بین ۲ تا ۵۰۰۰ وارد کن.'); $('sieveGrid').innerHTML=''; return; }
@@ -1026,8 +1141,13 @@ function runSieve(){
   showOut('sieveOut', `عددهای اول تا <b>${n.toLocaleString('fa-IR')}</b>: <b>${primes.length.toLocaleString('fa-IR')}</b> عدد.<br><span dir="ltr" style="display:inline-block;line-height:2">${primes.join(' , ')}</span>`);
   const grid=$('sieveGrid'); let html=''; const limit=Math.min(n,300);
   for(let i=1;i<=limit;i++){
-    const p=isPrime[i]; const style=p?'background:rgba(126,224,196,.16);border:1px solid rgba(126,224,196,.35);color:var(--text);font-weight:700;':'background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--muted);';
-    const mark=i===1?'opacity:.55;':''; html += `<div style="padding:8px 4px;text-align:center;border-radius:10px;${style}${mark}">${i}</div>`;
+    const p=isPrime[i];
+    const cls = i===1 ? 'one' : (p ? 'prime' : 'composite');
+    const d = Math.min(i*6, 900);
+    let dsc = '';
+    if(i>1 && !p){ for(let k=2;k*k<=i;k++){ if(i%k===0){ dsc='بخش‌پذیر بر ' + k.toLocaleString('fa-IR'); break; } } }
+    const tip = i===1 ? '۱ نه اول است نه مرکب' : (p ? i.toLocaleString('fa-IR') + ' عدد اول است' : i.toLocaleString('fa-IR') + ' مرکب است' + (dsc ? ' (' + dsc + ')' : ''));
+    html += `<button type="button" class="sieve-cell ${cls}" style="--d:${d}ms" title="${esc(tip)}" onclick="sievePick(this,${i},${p?'true':'false'})">${i}</button>`;
   }
   if(n>limit) html += `<div style="grid-column:1/-1;color:var(--muted);font-size:12px;margin-top:4px">نمایش جدولی فقط تا ${limit} برای سبک ماندن برنامه نشان داده شده (لیست کامل بالا هست).</div>`;
   grid.innerHTML = html;
@@ -1056,7 +1176,7 @@ function init(){
 }
 function attachRipples(){
   const handler = function(e){
-    const t = e.target.closest('.btn,.icon-btn,.quick,.subject,.quiz-card,.nav button,.opt');
+    const t = e.target.closest('.btn,.icon-btn,.quick,.subject,.quiz-card,.nav button,.mobile-dock button,.sieve-cell,.opt');
     if(!t) return;
     const rect=t.getBoundingClientRect();
     const r = document.createElement('span');
@@ -1077,6 +1197,9 @@ function attachRipples(){
 }
 
 document.addEventListener('DOMContentLoaded', ()=>{ init(); attachRipples();
+  if(!state.low){
+    document.querySelectorAll('.nav button').forEach((b,i)=>{ b.style.animationDelay=(i*55)+'ms'; b.classList.add('nav-enter'); });
+  }
   let _rz; window.addEventListener('resize', ()=>{ clearTimeout(_rz); _rz=setTimeout(()=>{ if(pdfState.doc) renderPdfPage(); }, 220); }); });
   </script>
 </body>
