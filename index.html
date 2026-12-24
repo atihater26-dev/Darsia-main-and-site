@@ -786,7 +786,7 @@ async function renderPdfPage(){
     canvas.style.display='block';
     pdfState.task = page.render({canvasContext:ctx, viewport:vp});
     await pdfState.task.promise;
-    $('pdfPageInfo').textContent = pdfState.page + ' / ' + pdfState.total;
+    $('pdfPageInfo').textContent = pdfState.page.toLocaleString('fa-IR') + ' / ' + pdfState.total.toLocaleString('fa-IR');
     $('pdfLoading').style.display='none';
     $('pdfError').style.display='none';
     $('pdfFrameWrap').style.display='none';
