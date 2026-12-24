@@ -264,7 +264,7 @@
 <body>
   <div class="app" id="appRoot">
     <header class="topbar no-print">
-      <div class="brand"><div class="logo" aria-hidden="true">🎓</div><div><h1>درسیا</h1><p>دستیار آموزش و آزمون پایه هشتم <span style="opacity:.7;font-size:10px">(نسخه ۶ · آنلاین)</span></p></div></div>
+      <div class="brand"><div class="logo" aria-hidden="true">🎓</div><div><h1>درسیا</h1><p>دستیار آموزش و آزمون پایه هشتم <span style="opacity:.7;font-size:10px">(نسخه ۷ · آنلاین)</span></p></div></div>
       <div class="top-actions">
         <button class="icon-btn" onclick="openSupport()" title="پشتیبانی در ایتا" aria-label="پشتیبانی در ایتا">💬</button>
         <button class="icon-btn" id="btnLow" onclick="toggleLowEffects()" title="حالت سبک" aria-label="حالت سبک">⚡</button>
@@ -520,7 +520,6 @@
               <button class="btn" onclick="pdfStep(1)" aria-label="صفحه بعدی">صفحه بعد ▶</button>
               <button class="btn" onclick="pdfZoom(-0.15)" aria-label="کوچک‌نمایی">−</button>
               <button class="btn" onclick="pdfZoom(0.15)" aria-label="بزرگ‌نمایی">+</button>
-              <a class="btn primary" id="viewerOpenTabBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none">باز کردن در تب جدید</a>
             </div>
             <div id="pdfStage" style="width:100%;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);border-radius:16px;background:#0b1417;padding:10px;overflow:auto">
               <div id="pdfLoading" class="muted" style="display:none;padding:18px;text-align:center;line-height:2">در حال بارگذاری جزوه از اینترنت...</div>
@@ -695,7 +694,7 @@ function renderSubjectDetail(id){
     <div class="item"><div class="right"><div class="num" style="background:${s.color}22;color:${s.color}">PDF</div><div><b>${esc(prettyFileName(f))}</b><span>${esc(shortPath(f.path))}</span></div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn primary" onclick="openFile('${s.id}',${idx})">نمایش جزوه</button>
-      <a class="btn" href="${esc(url)}" target="_blank" rel="noopener" style="text-decoration:none" onclick="trackOpen('${s.id}',${idx});">تب جدید</a>
+
     </div></div>`;}).join('') : '<div class="empty">فایلی برای این درس ثبت نشده.</div>';
   const hint = $('fileHint');
   hint.style.display='block';
@@ -728,10 +727,6 @@ function resolveJozveUrl(raw){
     return encodeURI(u).replace(/%3A/g,':').replace(/%2F/g,'/').replace(/#/g,'%23');
   } catch(e) { return rel; }
 }
-function openFileNewTab(subjectId, index){
-  const s=subjectById(subjectId); const f=(s.files||[])[index]; if(!f) return;
-  window.open(resolveJozveUrl(f.path), '_blank', 'noopener');
-}
 function trackOpen(subjectId, index){
   const s=subjectById(subjectId); const f=(s.files||[])[index]; if(!f) return;
   state.lastSubject=subjectId; state.lastFile={subjectId,index,path:f.path,name:f.name}; saveState();
@@ -763,7 +758,7 @@ function showPdfError(msg, link){
   $('pdfCanvas').style.display='none';
   $('pdfFrameWrap').style.display='none';
   const box=$('pdfError'); box.style.display='block';
-  box.innerHTML = '<b>جزوه بالا نیامد</b><br>' + esc(msg) + (link ? '<br><br><a class="btn primary" href="'+esc(link)+'" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;margin-top:8px">باز کردن جزوه در مرورگر</a>' : '');
+  box.innerHTML = '<b>جزوه بالا نیامد</b><br>' + esc(msg);
 }
 async function renderPdfPage(){
   if(!pdfState.doc || !window.pdfjsLib) return;
@@ -822,8 +817,6 @@ async function loadPdfViewer(candidates, displayName){
   $('pdfLoading').textContent = 'در حال بارگذاری جزوه از اینترنت...';
   const list = [...new Set((candidates||[]).filter(Boolean))];
   const primary = list[0] || '';
-  const btn = $('viewerOpenTabBtn');
-  if(btn){ btn.href = primary; btn.style.display = primary ? 'inline-flex':'none'; }
   try{
     await loadPdfJs();
     let doc = null;
@@ -860,11 +853,6 @@ async function loadPdfViewer(candidates, displayName){
   }
 }
 
-
-function openCurrentInNewTab(){
-  const lf = state.lastFile; if(!lf) return;
-  openFileNewTab(lf.subjectId, lf.index);
-}
 
 function saveNote(){
   const id = state.lastSubject; const idx = state.currentLessonIndex;
@@ -1195,6 +1183,13 @@ function attachRipples(){
   };
   document.addEventListener('click', handler, {passive:true});
 }
+
+document.addEventListener('contextmenu', e=>{
+  if(e.target && (e.target.id==='pdfCanvas' || e.target.closest && e.target.closest('#pdfStage'))) e.preventDefault();
+});
+document.addEventListener('dragstart', e=>{
+  if(e.target && (e.target.id==='pdfCanvas' || e.target.closest && e.target.closest('#pdfStage'))) e.preventDefault();
+});
 
 document.addEventListener('DOMContentLoaded', ()=>{ init(); attachRipples();
   if(!state.low){
