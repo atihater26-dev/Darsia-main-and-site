@@ -1,0 +1,1083 @@
+﻿<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <title>درسیا | دستیار آموزش پایه هشتم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0f1c20;--bg2:#13272c;--surface:#162a2f;--surface2:#1b3338;--text:#eef6f4;--muted:#a8bfba;--line:rgba(255,255,255,.09);--line2:rgba(126,224,196,.22);--accent:#7ee0c4;--gold:#f2c46d;--danger:#ff8f8f;--ok:#86e3a2;--shadow:0 14px 40px rgba(0,0,0,.22);--radius:22px;--font:"Vazirmatn",Tahoma,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+    [data-theme="light"]{--bg:#f4f8f7;--bg2:#edf5f3;--surface:#ffffff;--surface2:#f7fbfa;--text:#173235;--muted:#5f7b77;--line:rgba(23,50,53,.10);--line2:rgba(29,150,120,.25);--shadow:0 10px 28px rgba(23,50,53,.08)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:var(--font);color:var(--text);background:radial-gradient(900px 500px at 90% -10%, rgba(126,224,196,.12), transparent 60%),radial-gradient(700px 420px at 10% 20%, rgba(242,196,109,.10), transparent 60%),linear-gradient(180deg,var(--bg),#0c171b 55%, #0a1418);min-height:100vh;overflow-x:hidden}
+    img,video,iframe{max-width:100%}
+    .main,.card,.page,.section-head,.hero > div{min-width:0}
+    [data-theme="light"] body{background:linear-gradient(180deg,#f7fbfa,#edf5f3)}
+    a{color:inherit} button,input,select,textarea{font:inherit;color:inherit}
+    .app{max-width:1380px;margin:0 auto;padding:16px 16px 92px}
+    .topbar{position:sticky;top:10px;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border:1px solid var(--line);background:rgba(16,28,32,.86);backdrop-filter:blur(10px);border-radius:20px;box-shadow:var(--shadow)}
+    [data-theme="light"] .topbar{background:rgba(255,255,255,.94)}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,rgba(126,224,196,.28),rgba(242,196,109,.22));border:1px solid var(--line2);flex:0 0 auto}
+    .brand h1{margin:0;font-size:20px;line-height:1.2}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
+    .top-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .icon-btn,.btn{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:14px;padding:10px 14px;cursor:pointer;transition:.18s ease}
+    .icon-btn{width:42px;height:42px;padding:0;display:grid;place-items:center;font-size:18px}
+    .btn:hover,.icon-btn:hover{border-color:var(--line2);transform:translateY(-1px)}
+    .btn.primary{background:linear-gradient(135deg,rgba(126,224,196,.22),rgba(126,224,196,.08));border-color:rgba(126,224,196,.35)}
+    .btn.gold{background:linear-gradient(135deg,rgba(242,196,109,.24),rgba(242,196,109,.08));border-color:rgba(242,196,109,.35)}
+    .btn.danger{background:rgba(255,143,143,.08);border-color:rgba(255,143,143,.25)}
+    .layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;margin-top:16px}
+    .sidebar{position:sticky;top:86px;align-self:start;display:flex;flex-direction:column;gap:14px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01)),var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .side-card{padding:16px}
+    .profile{display:flex;gap:12px;align-items:center}.avatar{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:rgba(126,224,196,.12);border:1px solid var(--line2);flex:0 0 auto}
+    .profile b{display:block;font-size:15px}.profile span{color:var(--muted);font-size:12px}
+    .xp-row{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin:12px 0 6px}.bar{height:10px;background:rgba(255,255,255,.07);border-radius:999px;overflow:hidden;border:1px solid var(--line)} .bar>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent),#9ee7d2);border-radius:999px;transition:width .35s ease}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.stat{padding:10px 6px;text-align:center;background:var(--surface2);border:1px solid var(--line);border-radius:14px}.stat b{display:block;font-size:17px}.stat span{font-size:11px;color:var(--muted)}
+    .nav{display:flex;flex-direction:column;gap:8px}.nav button{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border-radius:14px;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;text-align:right;transition:.18s ease}
+    .nav button:hover{background:var(--surface2);color:var(--text)} .nav button.active{background:rgba(126,224,196,.10);border-color:rgba(126,224,196,.22);color:var(--text)} .nav .ic{width:28px;text-align:center;font-size:18px}
+    .support-box{padding:14px;border-radius:16px;background:rgba(126,224,196,.07);border:1px solid rgba(126,224,196,.18)} .support-box p{margin:6px 0 12px;color:var(--muted);font-size:13px;line-height:1.8} .support-id{display:inline-flex;padding:7px 10px;border-radius:10px;background:rgba(0,0,0,.15);border:1px solid var(--line);font-size:13px}
+    [data-theme="light"] .support-id{background:rgba(23,50,53,.04)}
+    .main{min-width:0}.page{display:none;animation:fade .2s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+    .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:18px;padding:22px;overflow:hidden}
+    .eyebrow{display:inline-flex;padding:8px 12px;border-radius:999px;background:rgba(126,224,196,.10);border:1px solid rgba(126,224,196,.18);color:#c9f3e7;font-size:12px;font-weight:700}
+    [data-theme="light"] .eyebrow{color:#1f6f60}
+    .hero h2{margin:14px 0 10px;font-size:clamp(28px,4.2vw,48px);line-height:1.25;letter-spacing:-.3px}.hero h2 .hl{color:var(--accent)} .hero p{margin:0;color:var(--muted);font-size:16px;line-height:2;max-width:720px}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+    .quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}.quick{padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);cursor:pointer;text-align:right;transition:.18s ease}.quick:hover{border-color:var(--line2);background:rgba(126,224,196,.06);transform:translateY(-2px)} .quick b{display:block;font-size:14px;margin-top:8px}.quick span{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.7}
+    .scene-wrap{position:relative;min-height:340px;border-radius:20px;background:linear-gradient(180deg,rgba(126,224,196,.08),rgba(255,255,255,.01));border:1px solid var(--line);overflow:hidden}
+    .scene-badge{position:absolute;top:14px;left:14px;padding:8px 12px;border-radius:999px;background:rgba(0,0,0,.25);border:1px solid var(--line);font-size:12px;color:var(--muted);z-index:2}
+    [data-theme="light"] .scene-badge{background:rgba(255,255,255,.7)}
+    .scene{position:absolute;inset:0;perspective:900px;display:grid;place-items:center}.orbit{position:absolute;width:260px;height:260px;border:1px solid rgba(126,224,196,.25);border-radius:50%;transform:rotateX(72deg);animation:spin 16s linear infinite}.orbit.o2{width:340px;height:340px;animation-duration:22s;border-color:rgba(242,196,109,.18)}.orbit.o3{width:180px;height:180px;animation-duration:12s}
+    @keyframes spin{from{transform:rotateX(72deg) rotateZ(0)}to{transform:rotateX(72deg) rotateZ(360deg)}} .cube{position:relative;width:120px;height:120px;transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(-28deg);animation:cube 10s ease-in-out infinite}
+    @keyframes cube{0%,100%{transform:rotateX(-18deg) rotateY(-28deg) translateY(0)}50%{transform:rotateX(-10deg) rotateY(28deg) translateY(-10px)}}
+    .face{position:absolute;inset:0;display:grid;place-items:center;border-radius:18px;border:1px solid rgba(126,224,196,.35);background:linear-gradient(135deg,rgba(126,224,196,.20),rgba(242,196,109,.10));font-size:28px;font-weight:900;color:#eafff9}
+    [data-theme="light"] .face{color:#1d5f57}
+    .f1{transform:translateZ(60px)} .f2{transform:rotateY(180deg) translateZ(60px)} .f3{transform:rotateY(90deg) translateZ(60px)} .f4{transform:rotateY(-90deg) translateZ(60px)} .f5{transform:rotateX(90deg) translateZ(60px)} .f6{transform:rotateX(-90deg) translateZ(60px)}
+    .float{position:absolute;padding:10px 14px;border-radius:14px;background:rgba(20,38,42,.86);border:1px solid var(--line);font-size:13px;box-shadow:var(--shadow)} .float small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+    [data-theme="light"] .float{background:rgba(255,255,255,.88)}
+    .f-a{top:26px;right:22px}.f-b{bottom:28px;right:26px}.f-c{top:56px;left:22px}
+    .grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:16px}.pad{padding:20px}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}.section-head h3{margin:0;font-size:24px;line-height:1.3}.section-head p{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.8}
+    .subjects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.subject{padding:18px;border-radius:20px;border:1px solid var(--line);background:var(--surface);cursor:pointer;transition:.18s ease}.subject:hover{transform:translateY(-2px);border-color:var(--line2)}
+    .subject-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.sub-ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:24px}.pill{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:11px;color:var(--muted);white-space:nowrap}
+    .subject h4{margin:14px 0 6px;font-size:19px}.subject p{margin:0;color:var(--muted);font-size:13px;line-height:1.9;min-height:44px}.meta{display:flex;justify-content:space-between;gap:8px;margin-top:14px;color:var(--muted);font-size:12px}
+    .list{display:flex;flex-direction:column;gap:10px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:16px;background:var(--surface2);border:1px solid var(--line)} .item .right{display:flex;align-items:center;gap:12px;min-width:0}.num{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(126,224,196,.10);color:var(--accent);font-weight:800;font-size:13px;flex:0 0 auto}
+    .item b{display:block;font-size:14px}.item span{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.7}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;min-width:0;max-width:100%}.input,select,textarea{width:100%;max-width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);outline:none}
+    .input:focus,select:focus,textarea:focus{border-color:var(--line2)} textarea{min-height:110px;resize:vertical;line-height:1.9}
+    .field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{font-size:12px;color:var(--muted)}
+    .quiz-setup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.quiz-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}.quiz-card{padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--surface2);cursor:pointer;transition:.18s ease}.quiz-card:hover{border-color:var(--line2);transform:translateY(-2px)} .quiz-card b{display:block;margin-top:8px}.quiz-card span{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.7}
+    .result,.notice{padding:16px;border-radius:16px;border:1px solid rgba(126,224,196,.2);background:rgba(126,224,196,.08);line-height:1.9}.muted{color:var(--muted)} .empty{padding:28px;text-align:center;color:var(--muted);line-height:1.9;border:1px dashed var(--line);border-radius:16px;background:rgba(255,255,255,.02)}
+    .lesson{line-height:2;color:var(--muted)} .lesson h4{color:var(--text);margin:0 0 8px;font-size:20px}.lesson ul{margin:10px 0 0;padding:0 20px}.lesson li{margin:6px 0}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chip{padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:12px;color:var(--muted)}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .viewer{width:100%;height:72vh;border:1px solid var(--line);border-radius:16px;background:#0b1417}
+    .toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%) translateY(10px);background:#183338;color:#eafffb;padding:10px 14px;border-radius:12px;border:1px solid rgba(126,224,196,.25);box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s ease;z-index:80;font-size:13px}
+    [data-theme="light"] .toast{background:#173235;color:#f4fffd}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .mobile-dock{display:none}
+    .footer-note{margin-top:14px;color:var(--muted);font-size:12px;line-height:1.9}
+    /* A4 print sheet */
+    .sheet-wrap{margin-top:16px}
+    .a4-sheet{width:210mm;min-height:297mm;margin:0 auto;background:#fff;color:#111;padding:14mm 14mm 12mm;border:1px solid #d8e1df;border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.18);font-family:"Vazirmatn",Tahoma,Arial,sans-serif}
+    .sheet-header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:2px solid #2f6f64;padding-bottom:10px;margin-bottom:12px}
+    .sheet-header h2{margin:0;font-size:20px;color:#184b43}.sheet-header .sub{color:#355;font-size:12px;margin-top:4px;line-height:1.8}
+    .sheet-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px;font-size:12px}
+    .sheet-meta div{border:1px solid #cfdad7;border-radius:8px;padding:8px 10px;min-height:36px}
+    .sheet-q{padding:8px 0;border-bottom:1px dashed #d7e2df;page-break-inside:avoid}
+    .sheet-q:last-child{border-bottom:0}
+    .sheet-q .q{font-size:13px;line-height:2;margin-bottom:6px;font-weight:600}
+    .sheet-opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:12px;line-height:1.9;color:#1a2a2a}
+    .sheet-answer-line{margin-top:8px;color:#556;font-size:12px}
+    .sheet-footer{margin-top:12px;padding-top:8px;border-top:1px solid #d7e2df;font-size:11px;color:#556;display:flex;justify-content:space-between;gap:10px}
+    .print-note{color:var(--muted);font-size:12px;line-height:1.9;margin-top:10px}
+    @media (max-width:1100px){.hero,.grid2,.split{grid-template-columns:1fr}.subjects{grid-template-columns:repeat(2,minmax(0,1fr))}.quiz-cards,.quiz-setup{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:860px){.layout{grid-template-columns:1fr}.sidebar{position:static}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.scene-wrap{min-height:290px}}
+    @media (max-width:640px){
+  .app{padding:10px 10px 104px}
+  .brand p{display:none}
+  .subjects,.quiz-cards,.quiz-setup,.quick-grid,.grid2,.split{grid-template-columns:1fr}
+  .hero{padding:16px}
+  .hero h2{font-size:30px}
+  .top-actions .desktop-only{display:none}
+  .topbar{padding:10px 12px}
+  .top-actions{gap:6px}
+  .icon-btn{width:40px;height:40px}
+  .card.pad{padding:16px}
+  .section-head{flex-direction:column;align-items:stretch}
+  .toolbar{width:100%}
+  .item{flex-direction:column;align-items:stretch}
+  .item .right{width:100%}
+  .item .btn,.item .pill{align-self:flex-start}
+  .viewer{height:60vh;min-height:55vh;display:block}
+  .sheet-meta{grid-template-columns:1fr}
+  .sheet-opts{grid-template-columns:1fr}
+  .a4-sheet{width:100%;min-height:auto;padding:14px}
+  .mobile-dock{position:fixed;bottom:max(10px, env(safe-area-inset-bottom));left:10px;right:10px;display:flex;gap:6px;padding:8px;border-radius:20px;background:rgba(16,28,32,.94);border:1px solid var(--line);z-index:50;box-shadow:var(--shadow);overflow-x:auto;-webkit-overflow-scrolling:touch}
+  [data-theme="light"] .mobile-dock{background:rgba(255,255,255,.96)}
+  .mobile-dock button{flex:1;min-width:56px;border:0;background:transparent;color:var(--muted);padding:10px 4px;border-radius:14px;font-size:11px;font-family:var(--font)}
+  .mobile-dock button span{display:block;font-size:18px;margin-bottom:4px}
+  .mobile-dock button.active{background:rgba(126,224,196,.10);color:var(--text)}
+}
+.mobile-show{display:none}
+@media (max-width:860px){.mobile-show{display:inline-flex}}
+
+    @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
+    body.low-effects .orbit, body.low-effects .cube{animation:none !important} body.low-effects .cube{transform:rotateX(-18deg) rotateY(-28deg)} body.low-effects *{transition:none !important}
+    /* click/interaction animations */
+    .btn,.icon-btn,.quick,.subject,.quiz-card,.nav button,.opt,.item{position:relative;overflow:hidden;transform:translateZ(0);-webkit-tap-highlight-color:transparent}
+    .btn:active,.icon-btn:active,.quick:active,.subject:active,.quiz-card:active,.nav button:active,.opt:active{transform:scale(.96) !important;filter:brightness(1.06)}
+    .btn:active,.icon-btn:active{box-shadow:0 0 0 3px rgba(126,224,196,.12)}
+    .ripple{position:absolute;border-radius:50%;background:rgba(126,224,196,.35);transform:scale(0);animation:ripple .55s ease-out;pointer-events:none}
+    @keyframes ripple{to{transform:scale(3.6);opacity:0}}
+    .pop-in{animation:popIn .22s ease}
+    @keyframes popIn{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+    .page.active .card{animation:cardIn .28s ease both}
+    .page.active .card:nth-child(2){animation-delay:.04s}
+    .page.active .card:nth-child(3){animation-delay:.08s}
+    @keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .press-glow:focus-visible{outline:2px solid rgba(126,224,196,.45);outline-offset:2px}
+    .clicked-pulse{animation:clickedPulse .35s ease}
+    @keyframes clickedPulse{0%{box-shadow:0 0 0 0 rgba(126,224,196,.0)}40%{box-shadow:0 0 0 6px rgba(126,224,196,.18)}100%{box-shadow:0 0 0 0 rgba(126,224,196,.0)}}
+
+    @media print{
+      body{background:#fff !important}
+      .topbar,.sidebar,.mobile-dock,.hero,.no-print,.toast{display:none !important}
+      .app{max-width:none;padding:0}
+      .layout{display:block;margin:0}
+      .main,.card{box-shadow:none !important}
+      .page{display:none !important}
+      .page.print-active{display:block !important}
+      .print-only-sheet .card.pad{padding:0;border:0;background:transparent}
+      .print-only-sheet .section-head,.print-only-sheet .quiz-cards,.print-only-sheet .quiz-setup,.print-only-sheet .toolbar-row,.print-only-sheet .notice,.print-only-sheet .print-note{display:none !important}
+      .sheet-wrap{margin:0}
+      .a4-sheet{box-shadow:none;border:0;width:100%;min-height:auto;padding:0;margin:0}
+      @page{size:A4;margin:12mm}
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="appRoot">
+    <header class="topbar no-print">
+      <div class="brand"><div class="logo" aria-hidden="true">🎓</div><div><h1>درسیا</h1><p>دستیار آموزش و آزمون پایه هشتم <span style="opacity:.7;font-size:10px">(نسخه ۵ · آنلاین)</span></p></div></div>
+      <div class="top-actions">
+        <button class="icon-btn" onclick="openSupport()" title="پشتیبانی در ایتا" aria-label="پشتیبانی در ایتا">💬</button>
+        <button class="icon-btn" id="btnLow" onclick="toggleLowEffects()" title="حالت سبک" aria-label="حالت سبک">⚡</button>
+        <button class="icon-btn" id="btnTheme" onclick="toggleTheme()" title="تغییر حالت روشن و تاریک" aria-label="تغییر حالت روشن و تاریک">☀️</button>
+        <button class="btn primary desktop-only" onclick="go('quiz')">آزمون‌ساز</button>
+      </div>
+    </header>
+    <div class="layout">
+      <aside class="sidebar no-print">
+        <div class="card side-card">
+          <div class="profile"><div class="avatar">🧠</div><div><b>دانش‌آموز پایه هشتم</b><span id="welcomeLine">آماده برای یک جلسهٔ خوب</span></div></div>
+          <div class="xp-row"><span id="levelName">سطح ۱ — شروع قدرتمند</span><span id="xpText">۰ XP</span></div><div class="bar" aria-label="پیشرفت سطح"><i id="xpBar"></i></div>
+          <div class="stats"><div class="stat"><b id="statStreak">۰</b><span>روز پیوستگی</span></div><div class="stat"><b id="statDone">۰</b><span>آزمون</span></div><div class="stat"><b id="statAvg">۰٪</b><span>میانگین</span></div></div>
+        </div>
+        <nav class="card side-card nav" aria-label="بخش‌های برنامه">
+          <button class="active" data-nav="home" onclick="go('home')"><span class="ic">🏠</span>خانه</button>
+          <button data-nav="library" onclick="go('library')"><span class="ic">📚</span>کتابخانه درس‌ها</button>
+          <button data-nav="quiz" onclick="go('quiz')"><span class="ic">📝</span>آزمون‌ساز معلم</button>
+          <button data-nav="tools" onclick="go('tools')"><span class="ic">🧮</span>ابزار ریاضی</button>
+          <button data-nav="viewer" onclick="go('viewer')"><span class="ic">📄</span>نمایش جزوه</button>
+          <button data-nav="progress" onclick="go('progress')"><span class="ic">📈</span>پیشرفت من</button>
+        </nav>
+        <div class="card side-card"><div class="support-box"><b>پشتیبانی درسیا</b><p>سؤال، پیشنهاد یا مشکل داشتی؟ مستقیم پیام بده.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="openSupport()">پیام در ایتا</button><button class="btn" onclick="copySupportId()">کپی آیدی</button></div><div style="margin-top:10px"><span class="support-id">آیدی: <b dir="ltr">@Unkwon</b></span></div></div></div>
+      </aside>
+      <main class="main">
+
+        <section class="page active" id="home">
+          <div class="card hero no-print">
+            <div>
+              <span class="eyebrow">✨ مناسب دانش‌آموز و معلم — سبک و آفلاین</span>
+              <h2>درس‌ها، جزوه‌ها و آزمون <span class="hl">همه یک‌جا</span>.</h2>
+              <p>کتابخانهٔ درس‌های هشتم، ابزارهای ریاضی (غربال، ب.م.م، ک.م.م و...) و آزمون‌ساز معلم با خروجی قابل چاپ روی برگه A4.</p>
+              <div class="hero-actions">
+                <button class="btn primary" onclick="go('quiz')">آزمون‌ساز معلم</button>
+                <button class="btn gold" onclick="go('library')">کتابخانه درس‌ها</button>
+                <button class="btn" onclick="go('tools')">ابزار ریاضی</button>
+              </div>
+              <div class="quick-grid">
+                <button class="quick" onclick="go('library')"><div>📚</div><b>کتابخانه</b><span>درس‌ها و جزوه‌ها</span></button>
+                <button class="quick" onclick="go('quiz')"><div>📝</div><b>آزمون‌ساز</b><span>سازگار با چاپ A4</span></button>
+                <button class="quick" onclick="go('tools')"><div>🧮</div><b>ابزار ریاضی</b><span>غربال، ب.م.م، ک.م.م</span></button>
+                <button class="quick" onclick="openSupport()"><div>💬</div><b>پشتیبانی</b><span>پیام در ایتا</span></button>
+              </div>
+            </div>
+            <div class="scene-wrap" aria-hidden="true">
+              <div class="scene-badge">فضای یادگیری سه‌بعدی (سبک)</div>
+              <div class="scene"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div>
+                <div class="cube"><div class="face f1">۸</div><div class="face f2">∑</div><div class="face f3">🔬</div><div class="face f4">📚</div><div class="face f5">أ</div><div class="face f6">🌍</div></div>
+              </div>
+              <div class="float f-a"><b>آزمون A4</b><small>آماده چاپ</small></div>
+              <div class="float f-b"><b>ابزار ریاضی</b><small>غربال و ب.م.م</small></div>
+              <div class="float f-c"><b>حالت سبک</b><small>برای سیستم ضعیف</small></div>
+            </div>
+          </div>
+          <div class="grid2 no-print">
+            <div class="card pad"><div class="section-head"><div><h3>درس‌های پایه هشتم</h3><p>درس را انتخاب کن؛ اسم فصل‌ها را ببین، جزوه را باز کن یا یادداشت بگذار.</p></div></div><div class="subjects" id="homeSubjects"></div></div>
+            <div class="card pad"><div class="section-head"><div><h3>میان‌بُرها</h3><p>دسترسی سریع برای کلاس و تمرین.</p></div></div>
+              <div class="list">
+                <div class="item"><div class="right"><div class="num">۱</div><div><b>آزمون‌ساز معلم</b><span>سؤال بساز و مستقیم چاپ/ذخیره PDF بگیر (A4)</span></div></div><button class="btn" onclick="go('quiz')">باز کردن</button></div>
+                <div class="item"><div class="right"><div class="num">۲</div><div><b>ابزار ریاضی</b><span>غربال، اول بودن، تجزیه، شمارنده، ب.م.م و ک.م.م</span></div></div><button class="btn" onclick="go('tools')">باز کردن</button></div>
+                <div class="item"><div class="right"><div class="num">۳</div><div><b>کتابخانه و جزوه‌ها</b><span>نمایش جزوه‌های PDF داخل برنامه (اگر فایل موجود باشد)</span></div></div><button class="btn" onclick="go('library')">باز کردن</button></div>
+              </div>
+              <div class="footer-note">نکته: جزوه‌های PDF به‌صورت آنلاین داخل برنامه باز می‌شوند؛ ابزارها و آزمون‌ساز آفلاین هم کار می‌کنند.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="library">
+          <div class="card pad">
+            <div class="section-head">
+              <div>
+                <h3>کتابخانه درس‌ها</h3>
+                <p>درس را انتخاب کن. اسم فصل‌ها/درس‌های هر کتاب نمایش داده می‌شود و می‌توانی برای هر درس یادداشت بزاری.</p>
+              </div>
+              <div class="toolbar" style="min-width:0;max-width:100%;width:min(380px,100%)"><input class="input" id="searchInput" placeholder="جست‌وجوی درس..." oninput="renderLibrary()" /></div>
+            </div>
+            <div class="subjects" id="librarySubjects"></div>
+          </div>
+          <div class="card pad" style="margin-top:16px">
+            <div class="section-head"><div><h3 id="subjectTitle">انتخاب درس</h3><p id="subjectSubtitle">روی یکی از درس‌ها بزن.</p></div></div>
+            <div class="split">
+              <div>
+                <h4 style="margin:0 0 10px">فصل‌ها / درس‌های کتاب (یادداشت هر درس)</h4>
+                <div class="muted" style="font-size:12px;margin-bottom:10px">روی «یادداشت» هر درس بزن تا جداگانه ذخیره شود.</div>
+                <div id="lessonList" class="list"></div>
+              </div>
+              <div>
+                <h4 style="margin:0 0 10px">جزوه‌ها و فایل‌ها</h4>
+                <div id="fileList" class="list"></div>
+                <div class="notice" id="fileHint" style="margin-top:12px;display:none"></div>
+                <div class="notice" style="margin-top:10px">جزوه‌ها آنلاین و داخل همین برنامه نمایش داده می‌شوند (به اینترنت نیاز است، نیازی به فایل روی گوشی نیست).</div>
+              </div>
+            </div>
+            <div id="lessonNotePanel" style="margin-top:16px;display:none" class="card pad">
+              <h4 style="margin:0 0 10px" id="lessonNoteTitle">یادداشت درس</h4>
+              <textarea id="lessonNote" class="input" placeholder="یادداشت این درس..."></textarea>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+                <button class="btn primary" onclick="saveNote()">ذخیره یادداشت درس</button>
+                <button class="btn" onclick="clearNote()">پاک کردن</button>
+                <span class="muted" id="noteStatus" style="align-self:center;font-size:12px"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="quiz">
+          <div class="card pad no-print">
+            <div class="section-head">
+              <div>
+                <h3>آزمون‌ساز معلم (قابل چاپ A4)</h3>
+                <p>مشخصات آزمون را وارد کن، سؤال‌ها را اضافه کن، بعد پیش‌نمایش A4 را چاپ یا به PDF ذخیره کن.</p>
+              </div>
+              <div class="toolbar">
+                <button class="btn" onclick="addQuestion()">+ سؤال جدید</button>
+                <button class="btn" onclick="addSampleQuestions()">افزودن سؤال نمونه</button>
+                <button class="btn danger" onclick="clearQuestions()">پاک کردن سؤال‌ها</button>
+              </div>
+            </div>
+
+            <div class="notice" style="margin-bottom:14px">راهنما: بعد از آماده شدن، روی <b>«چاپ / ذخیره PDF (A4)»</b> بزن. در پنجره چاپ، اندازه کاغذ را A4 انتخاب کن.</div>
+
+            <div class="quiz-setup">
+              <div class="field"><label>عنوان آزمون</label><input class="input" id="qTitle" value="آزمون کلاسی پایه هشتم" /></div>
+              <div class="field"><label>درس</label><select id="qSubject"></select></div>
+              <div class="field"><label>نام معلم</label><input class="input" id="qTeacher" placeholder="مثلاً: خانم/آقای ..." /></div>
+              <div class="field"><label>مدرسه / کلاس</label><input class="input" id="qClass" placeholder="مثلاً: مدرسه شهید ... / هشتم ب" /></div>
+            </div>
+            <div class="quiz-setup" style="margin-top:10px">
+              <div class="field"><label>تاریخ</label><input class="input" id="qDate" placeholder="مثلاً: ۱۴۰۵/۰۱/۲۰" /></div>
+              <div class="field"><label>مدت آزمون</label><input class="input" id="qTime" value="۳۰ دقیقه" /></div>
+              <div class="field"><label>نام دانش‌آموز (در برگه)</label><input class="input" id="qStudent" value="نام و نام خانوادگی: ........................................" /></div>
+              <div class="field"><label>نوع چینش</label><select id="qMode"><option value="choice">چهارگزینه‌ای</option><option value="descriptive">تشریحی (جا برای پاسخ)</option><option value="mixed" selected>ترکیبی</option></select></div>
+            </div>
+
+            <div class="toolbar-row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center">
+              <button class="btn primary" onclick="renderSheet()">به‌روزرسانی پیش‌نمایش</button>
+              <button class="btn gold" onclick="printSheet()">چاپ / ذخیره PDF (A4)</button>
+              <span class="muted" style="font-size:12px">پیش‌نمایش پایین همان چیزی است که چاپ می‌شود.</span>
+            </div>
+          </div>
+
+          <div class="card pad no-print" style="margin-top:16px">
+            <div class="section-head"><div><h3>سؤال‌ها</h3><p>هر سؤال را ویرایش کن. نوع سؤال را «چهارگزینه‌ای» یا «تشریحی» بگذار.</p></div></div>
+            <div id="questionEditor" class="list"></div>
+          </div>
+
+          <div class="sheet-wrap print-only-sheet" id="sheetWrap">
+            <div class="a4-sheet" id="a4Sheet">
+              <div class="sheet-header">
+                <div>
+                  <h2 id="sTitle">آزمون کلاسی پایه هشتم</h2>
+                  <div class="sub" id="sSub">درس: —</div>
+                </div>
+                <div style="text-align:left;font-size:12px;line-height:1.9;color:#355">
+                  <div id="sSchool">مدرسه / کلاس: —</div>
+                  <div id="sTeacher">معلم: —</div>
+                  <div id="sDate">تاریخ: —</div>
+                </div>
+              </div>
+              <div class="sheet-meta">
+                <div id="sStudent">نام و نام خانوادگی: ........................................</div>
+                <div id="sTime">مدت آزمون: ۳۰ دقیقه</div>
+                <div>نمره: ....................</div>
+              </div>
+              <div id="sheetQuestions"></div>
+              <div class="sheet-footer"><span>درسیا — آزمون‌ساز معلم</span><span id="sCount">تعداد سؤال: ۰</span></div>
+            </div>
+            <div class="print-note no-print">اگر می‌خواهی PDF بگیری: چاپ → مقصد را «Save as PDF» یا «Microsoft Print to PDF» انتخاب کن → اندازه A4.</div>
+          </div>
+        </section>
+
+        <section class="page" id="tools">
+          <div class="card pad">
+            <div class="section-head">
+              <div>
+                <h3>ابزار ریاضی پایه هشتم</h3>
+                <p>غربال اراتستن، تشخیص اول بودن، تجزیه به عوامل اول، شمارنده‌ها، ب.م.م و ک.م.م — همه داخل برنامه.</p>
+              </div>
+            </div>
+            <div class="notice" style="margin-bottom:14px">عدد را وارد کن و نتیجه را فوری ببین. این ابزارها برای تمرین فصل عددهای اول/صحیح پایه هشتم ساخته شده‌اند.</div>
+
+            <div class="grid2" style="margin-top:0">
+              <div class="card pad" style="box-shadow:none">
+                <h4 style="margin:0 0 10px">تحلیل عدد (همه‌چیز یک‌جا)</h4>
+                <div class="field"><label for="toolN">عدد</label><input class="input" id="toolN" type="number" min="1" max="1000000" value="72" /></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+                  <button class="btn primary" onclick="analyzeNumber()">تحلیل کن</button>
+                  <button class="btn" onclick="clearToolOut('toolOut')">پاک کردن</button>
+                </div>
+                <div id="toolOut" class="result" style="margin-top:12px;display:none"></div>
+              </div>
+              <div class="card pad" style="box-shadow:none">
+                <h4 style="margin:0 0 10px">تشخیص اول بودن عدد</h4>
+                <div class="field"><label for="primeN">عدد</label><input class="input" id="primeN" type="number" min="1" max="10000000" value="97" /></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+                  <button class="btn primary" onclick="checkPrime()">بررسی کن</button>
+                </div>
+                <div id="primeOut" class="result" style="margin-top:12px;display:none"></div>
+              </div>
+            </div>
+
+            <div class="grid2">
+              <div class="card pad" style="box-shadow:none">
+                <h4 style="margin:0 0 10px">تجزیه به عوامل اول و شمارنده‌ها</h4>
+                <div class="field"><label for="factorN">عدد</label><input class="input" id="factorN" type="number" min="1" max="1000000" value="84" /></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+                  <button class="btn primary" onclick="factorizeNumber()">تجزیه و شمارنده‌ها</button>
+                </div>
+                <div id="factorOut" class="result" style="margin-top:12px;display:none"></div>
+              </div>
+              <div class="card pad" style="box-shadow:none">
+                <h4 style="margin:0 0 10px">ب.م.م و ک.م.م</h4>
+                <div class="quiz-setup" style="grid-template-columns:1fr 1fr">
+                  <div class="field"><label for="gcdA">عدد اول</label><input class="input" id="gcdA" type="number" min="1" max="1000000" value="24" /></div>
+                  <div class="field"><label for="gcdB">عدد دوم</label><input class="input" id="gcdB" type="number" min="1" max="1000000" value="36" /></div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+                  <button class="btn primary" onclick="calcGcdLcm()">حساب کن</button>
+                </div>
+                <div id="gcdOut" class="result" style="margin-top:12px;display:none"></div>
+              </div>
+            </div>
+
+            <div class="card pad" style="box-shadow:none;margin-top:16px">
+              <h4 style="margin:0 0 10px">غربال اراتستن</h4>
+              <p class="muted" style="margin:0 0 10px;line-height:1.9">عدد n را وارد کن تا عددهای اول تا n پیدا شوند.</p>
+              <div class="quiz-setup" style="grid-template-columns:1fr auto;align-items:end">
+                <div class="field"><label for="sieveN">تا عدد n</label><input class="input" id="sieveN" type="number" min="2" max="5000" value="100" /></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="runSieve()">اجرای غربال</button></div>
+              </div>
+              <div id="sieveOut" class="result" style="margin-top:12px;display:none"></div>
+              <div id="sieveGrid" style="margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="viewer">
+          <div class="card pad">
+            <div class="section-head">
+              <div>
+                <h3>نمایش جزوه (آنلاین داخل برنامه)</h3>
+                <p id="viewerInfo">هنوز جزوه‌ای انتخاب نشده.</p>
+              </div>
+              <div class="toolbar no-print">
+                <button class="btn" onclick="go('library')">بازگشت به کتابخانه</button>
+                <span class="pill">فقط مشاهده</span>
+              </div>
+            </div>
+            <div class="notice no-print" style="margin-bottom:12px">جزوه‌ها مستقیم از نسخهٔ آنلاین درون 프로그램 بارگذاری می‌شوند و نیازی به فایل روی گوشی ندارند. فقط مشاهده فعال است (دکمه دانلود وجود ندارد).</div>
+            <div class="toolbar no-print" id="pdfControls" style="display:none;margin-bottom:10px;align-items:center;gap:8px">
+              <button class="btn" onclick="pdfStep(-1)" aria-label="صفحه قبلی">◀ صفحه قبل</button>
+              <span class="pill" id="pdfPageInfo">۱ / ۱</span>
+              <button class="btn" onclick="pdfStep(1)" aria-label="صفحه بعدی">صفحه بعد ▶</button>
+              <button class="btn" onclick="pdfZoom(-0.15)" aria-label="کوچک‌نمایی">−</button>
+              <button class="btn" onclick="pdfZoom(0.15)" aria-label="بزرگ‌نمایی">+</button>
+              <a class="btn primary" id="viewerOpenTabBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none">باز کردن در تب جدید</a>
+            </div>
+            <div id="pdfStage" style="width:100%;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);border-radius:16px;background:#0b1417;padding:10px;overflow:auto">
+              <div id="pdfLoading" class="muted" style="display:none;padding:18px;text-align:center;line-height:2">در حال بارگذاری جزوه از اینترنت...</div>
+              <div id="pdfError" class="notice" style="display:none;max-width:560px;text-align:center;line-height:2"></div>
+              <canvas id="pdfCanvas" style="display:none;max-width:100%;height:auto;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);background:#fff"></canvas>
+              <div id="pdfFrameWrap" style="display:none;width:100%">
+                <iframe id="pdfFrame" class="viewer" title="نمایش جزوه" style="height:62vh;min-height:340px;border:0"></iframe>
+              </div>
+            </div>
+            <div id="viewerNotice" class="muted" style="margin-top:8px;font-size:12px">برای نمایش به اینترنت نیاز است؛ جزوه‌ها از سرور آپلود شده خوانده می‌شوند.</div>
+          </div>
+        </section>
+
+        <section class="page" id="progress">
+          <div class="card pad">
+            <div class="section-head"><div><h3>پیشرفت من</h3><p>خلاصهٔ فعالیت شما روی این دستگاه.</p></div><button class="btn" onclick="resetProgress()">پاک کردن آمار</button></div>
+            <div class="quiz-setup" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+              <div class="result"><span class="muted">تعداد آزمون ساخته‌شده</span><div style="font-size:28px;font-weight:800;margin-top:6px" id="pQuizzes">۰</div></div>
+              <div class="result"><span class="muted">جزوه‌های بازشده</span><div style="font-size:28px;font-weight:800;margin-top:6px" id="pOpened">۰</div></div>
+              <div class="result"><span class="muted">یادداشت‌ها</span><div style="font-size:28px;font-weight:800;margin-top:6px" id="pNotes">۰</div></div>
+              <div class="result"><span class="muted">روزهای پیوستگی</span><div style="font-size:28px;font-weight:800;margin-top:6px" id="pStreak">۰</div></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <nav class="mobile-dock no-print" aria-label="منوی پایین">
+      <button class="active" data-nav="home" onclick="go('home')"><span>🏠</span>خانه</button>
+      <button data-nav="library" onclick="go('library')"><span>📚</span>درس‌ها</button>
+      <button data-nav="quiz" onclick="go('quiz')"><span>📝</span>آزمون</button>
+      <button data-nav="tools" onclick="go('tools')"><span>🧮</span>ابزار</button>
+      <button data-nav="progress" onclick="go('progress')"><span>📈</span>پیشرفت</button>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+
+const SUBJECTS = [{"id": "riyazi", "name": "ریاضی", "icon": "📐", "color": "#4f8cff", "book": "ریاضی هشتم", "lessons": ["عددهای صحیح و گویا", "عددهای اول", "چندضلعی‌ها", "جبر و معادله", "بردار و مختصات", "مثلث", "توان و جذر", "آمار و احتمال", "دایره"], "files": [{"name": "جزوه ریاضی هشتم (نمونه برتر)", "path": "https://atihater26-dev.github.io/Darsia-main-and-site/dars%20ha/hashtom/riyazi/Jozve_8_Riazi(nomrebartar).pdf", "localPath": "file:///C:/Users/Guess/Desktop/nigga/Dars%20ha/hashtom/riyazi/Jozve_8_Riazi(nomrebartar).pdf", "relPath": "dars ha/hashtom/riyazi/Jozve_8_Riazi(nomrebartar).pdf"}, {"name": "جزوه ریاضی هشتم - جدید (نمونه برتر)", "path": "https://atihater26-dev.github.io/Darsia-main-and-site/dars%20ha/hashtom/riyazi/jozve_8_Riazi_new(nomrebartar).pdf", "localPath": "file:///C:/Users/Guess/Desktop/nigga/Dars%20ha/hashtom/riyazi/jozve_8_Riazi_new(nomrebartar).pdf", "relPath": "dars ha/hashtom/riyazi/jozve_8_Riazi_new(nomrebartar).pdf"}]}, {"id": "olom", "name": "علوم تجربی", "icon": "🔬", "color": "#34c98a", "book": "علوم تجربی هشتم", "lessons": ["مخلوط و جداسازی مواد", "تغییرهای شیمیایی در خدمت زندگی", "از درون اتم چه خبر", "تنظیم عصبی", "حس و حرکت", "تنظیم هورمونی", "الفبای زیست‌فناوری", "تولید مثل در جانداران", "الکتریسیته", "مغناطیس", "کانی‌ها", "سنگ‌ها", "هوازدگی", "نور و ویژگی‌های آن", "شکست نور", "آینه و عدسی"], "files": [{"name": "جزوه علوم هشتم (نمونه برتر)", "path": "https://atihater26-dev.github.io/Darsia-main-and-site/dars%20ha/hashtom/olom/Jozve_8_olum(nomrebartar).pdf", "localPath": "file:///C:/Users/Guess/Desktop/nigga/Dars%20ha/hashtom/olom/Jozve_8_olum(nomrebartar).pdf", "relPath": "dars ha/hashtom/olom/Jozve_8_olum(nomrebartar).pdf"}, {"name": "جزوه علوم هشتم - کامل (نمونه برتر)", "path": "https://atihater26-dev.github.io/Darsia-main-and-site/dars%20ha/hashtom/olom/jozve_8_olum_(nomrebartar.com)3.pdf", "localPath": "file:///C:/Users/Guess/Desktop/nigga/Dars%20ha/hashtom/olom/jozve_8_olum_(nomrebartar.com)3.pdf", "relPath": "dars ha/hashtom/olom/jozve_8_olum_(nomrebartar.com)3.pdf"}]}, {"id": "farsi", "name": "فارسی", "icon": "📚", "color": "#f2c46d", "book": "فارسی هشتم", "lessons": ["ستایش / پیش از این‌ها", "نقش زبان", "آرایه‌های ادبی", "شعر و نثر", "داستان و روایت", "نگارش و املا", "جمع‌بندی"], "files": [{"name": "جزوه فارسی هشتم - آرایه‌ها", "path": "https://atihater26-dev.github.io/Darsia-main-and-site/dars%20ha/hashtom/farsi/jozve_8_Farsi_Araye(nomrebartar).pdf", "localPath": "file:///C:/Users/Guess/Desktop/nigga/Dars%20ha/hashtom/farsi/jozve_8_Farsi_Araye(nomrebartar).pdf", "relPath": "dars ha/hashtom/farsi/jozve_8_Farsi_Araye(nomrebartar).pdf"}, {"name": "جزوه فارسی هشتم - کامل", "path": "https://atihater26-dev.github.io/Darsia-main-and-site/dars%20ha/hashtom/farsi/jozve_8_Farsi_kamel(nomrebartar).pdf", "localPath": "file:///C:/Users/Guess/Desktop/nigga/Dars%20ha/hashtom/farsi/jozve_8_Farsi_kamel(nomrebartar).pdf", "relPath": "dars ha/hashtom/farsi/jozve_8_Farsi_kamel(nomrebartar).pdf"}, {"name": "جزوه فارسی هشتم - نکات", "path": "https://atihater26-dev.github.io/Darsia-main-and-site/dars%20ha/hashtom/farsi/jozve_8_Farsi_nokat(nomrebartar).pdf", "localPath": "file:///C:/Users/Guess/Desktop/nigga/Dars%20ha/hashtom/farsi/jozve_8_Farsi_nokat(nomrebartar).pdf", "relPath": "dars ha/hashtom/farsi/jozve_8_Farsi_nokat(nomrebartar).pdf"}, {"name": "جزوه فارسی هشتم - نکات (۲)", "path": "https://atihater26-dev.github.io/Darsia-main-and-site/dars%20ha/hashtom/farsi/jozve_8_Farsi_nokat2(nomrebartar).pdf", "localPath": "file:///C:/Users/Guess/Desktop/nigga/Dars%20ha/hashtom/farsi/jozve_8_Farsi_nokat2(nomrebartar).pdf", "relPath": "dars ha/hashtom/farsi/jozve_8_Farsi_nokat2(nomrebartar).pdf"}, {"name": "معنی و لغات فارسی هشتم", "path": "https://atihater26-dev.github.io/Darsia-main-and-site/dars%20ha/hashtom/farsi/Maen_8_Farsi_Loghat(nomrebartar).pdf", "localPath": "file:///C:/Users/Guess/Desktop/nigga/Dars%20ha/hashtom/farsi/Maen_8_Farsi_Loghat(nomrebartar).pdf", "relPath": "dars ha/hashtom/farsi/Maen_8_Farsi_Loghat(nomrebartar).pdf"}]}, {"id": "arabi", "name": "عربی", "icon": "📝", "color": "#8fd3ff", "book": "عربی هشتم", "lessons": ["مرور قواعد پایه", "فعل و ضمیر", "جمله اسمیه و فعلیه", "اعداد و ساعت", "تمرین و ترجمه"], "files": [{"name": "جزوه قواعد عربی هشتم (۱)", "path": "https://atihater26-dev.github.io/Darsia-main-and-site/dars%20ha/hashtom/arabi/Jozve_8_ghavaed_Arabi_(nomrebartar.com).pdf", "localPath": "file:///C:/Users/Guess/Desktop/nigga/Dars%20ha/hashtom/arabi/Jozve_8_ghavaed_Arabi_(nomrebartar.com).pdf", "relPath": "dars ha/hashtom/arabi/Jozve_8_ghavaed_Arabi_(nomrebartar.com).pdf"}, {"name": "جزوه قواعد عربی هشتم (۲)", "path": "https://atihater26-dev.github.io/Darsia-main-and-site/dars%20ha/hashtom/arabi/Jozve_8_ghavaed_Arabi_(nomrebartar.com)2.pdf", "localPath": "file:///C:/Users/Guess/Desktop/nigga/Dars%20ha/hashtom/arabi/Jozve_8_ghavaed_Arabi_(nomrebartar.com)2.pdf", "relPath": "dars ha/hashtom/arabi/Jozve_8_ghavaed_Arabi_(nomrebartar.com)2.pdf"}, {"name": "جزوه قواعد عربی هشتم (۳)", "path": "https://atihater26-dev.github.io/Darsia-main-and-site/dars%20ha/hashtom/arabi/Jozve_8_ghavaed_Arabi_(nomrebartar.com)3.pdf", "localPath": "file:///C:/Users/Guess/Desktop/nigga/Dars%20ha/hashtom/arabi/Jozve_8_ghavaed_Arabi_(nomrebartar.com)3.pdf", "relPath": "dars ha/hashtom/arabi/Jozve_8_ghavaed_Arabi_(nomrebartar.com)3.pdf"}]}, {"id": "dini", "name": "پیام‌های آسمان", "icon": "🤲", "color": "#a2e3a1", "book": "پیام‌های آسمان هشتم", "lessons": ["آفرینش و توحید", "معاد و مسئولیت", "اخلاق اسلامی", "اهل بیت و الگو", "فرهنگ و سبک زندگی"], "files": [{"name": "جزوه پیام‌های آسمان هشتم (PDF)", "path": "https://atihater26-dev.github.io/Darsia-main-and-site/dars%20ha/hashtom/dini/Jozve_8_Payam(nomrebartar.com).pdf", "localPath": "file:///C:/Users/Guess/Desktop/nigga/Dars%20ha/hashtom/dini/Jozve_8_Payam(nomrebartar.com).pdf", "relPath": "dars ha/hashtom/dini/Jozve_8_Payam(nomrebartar.com).pdf"}]}, {"id": "ejtemaei", "name": "مطالعات اجتماعی", "icon": "🌍", "color": "#ffbf8f", "book": "مطالعات اجتماعی هشتم", "lessons": ["تعاون و نقش‌ها", "فرهنگ و هویت", "حکومت و قوانین", "جغرافیا و محیط", "اقتصاد و زندگی"], "files": [{"name": "سؤال و متن مطالعات هشتم - درس ۱ تا ۱۲", "path": "https://atihater26-dev.github.io/Darsia-main-and-site/dars%20ha/hashtom/motaleat/soalMatn_8_motaleat(nomrebartar).pdf", "localPath": "file:///C:/Users/Guess/Desktop/nigga/Dars%20ha/hashtom/motaleat/soalMatn_8_motaleat(nomrebartar).pdf", "relPath": "dars ha/hashtom/motaleat/soalMatn_8_motaleat(nomrebartar).pdf"}, {"name": "سؤال و متن مطالعات هشتم - درس ۱۳ تا ۲۴", "path": "https://atihater26-dev.github.io/Darsia-main-and-site/dars%20ha/hashtom/motaleat/soalMatn_8_motaleat(nomrebartar)13ta24.pdf", "localPath": "file:///C:/Users/Guess/Desktop/nigga/Dars%20ha/hashtom/motaleat/soalMatn_8_motaleat(nomrebartar)13ta24.pdf", "relPath": "dars ha/hashtom/motaleat/soalMatn_8_motaleat(nomrebartar)13ta24.pdf"}, {"name": "سؤال و متن مطالعات هشتم (۲)", "path": "https://atihater26-dev.github.io/Darsia-main-and-site/dars%20ha/hashtom/motaleat/soalMatn_8_motaleat(nomrebartar)2.pdf", "localPath": "file:///C:/Users/Guess/Desktop/nigga/Dars%20ha/hashtom/motaleat/soalMatn_8_motaleat(nomrebartar)2.pdf", "relPath": "dars ha/hashtom/motaleat/soalMatn_8_motaleat(nomrebartar)2.pdf"}]}, {"id": "zaban", "name": "زبان انگلیسی", "icon": "🔤", "color": "#c7a6ff", "book": "English - Prospect 3", "lessons": ["My Nationality", "My Week", "My Abilities", "My Health", "My City", "My Village"], "files": []}, {"id": "qaran", "name": "قرآن", "icon": "📖", "color": "#7ee0c4", "book": "قرآن هشتم", "lessons": ["روخوانی و روان‌خوانی", "ترجمه آیات", "پیام‌های قرآنی", "تمرین و مرور"], "files": []}];
+
+const SUPPORT_URL = "https://eitaa.com/Unkwon";
+const SUPPORT_ID = "@Unkwon";
+const $ = (id)=>document.getElementById(id);
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+const state = {
+  theme: store.get('darsia_theme','dark'),
+  low: store.get('darsia_low', false),
+  xp: store.get('darsia_xp', 0),
+  stats: store.get('darsia_stats', {quizzes:0, opened:0, streak:0, lastDay:null}),
+  lastSubject: store.get('darsia_last_subject', SUBJECTS[0].id),
+  notes: store.get('darsia_notes', {}),
+  quiz: store.get('darsia_teacher_quiz', null),
+};
+
+function saveState(){
+  store.set('darsia_theme', state.theme);
+  store.set('darsia_low', state.low);
+  store.set('darsia_xp', state.xp);
+  store.set('darsia_stats', state.stats);
+  store.set('darsia_last_subject', state.lastSubject);
+  store.set('darsia_notes', state.notes);
+}
+function saveQuiz(){ store.set('darsia_teacher_quiz', state.quiz); }
+
+function toast(msg){
+  const t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toast._tm); toast._tm=setTimeout(()=>t.classList.remove('show'), 2200);
+}
+function esc(s){ return String(s??'').replace(/[&<>"]/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[m])); }
+function subjectById(id){ return SUBJECTS.find(s=>s.id===id) || SUBJECTS[0]; }
+function todayFa(){
+  try { return new Intl.DateTimeFormat('fa-IR').format(new Date()); } catch(e){ return new Date().toLocaleDateString('fa-IR'); }
+}
+
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', state.theme === 'light' ? 'light' : 'dark');
+  $('btnTheme').textContent = state.theme === 'light' ? '🌙' : '☀️';
+}
+function toggleTheme(){ state.theme = state.theme==='light' ? 'dark':'light'; applyTheme(); saveState(); }
+function applyLowEffects(){
+  document.body.classList.toggle('low-effects', !!state.low);
+  $('btnLow').style.borderColor = state.low ? 'rgba(126,224,196,.55)' : '';
+}
+function toggleLowEffects(){ state.low=!state.low; applyLowEffects(); saveState(); toast(state.low?'حالت سبک فعال شد':'حالت معمولی فعال شد'); }
+
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active', p.id===page));
+  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active', b.dataset.nav===page));
+  window.scrollTo({top:0, behavior: state.low ? 'auto':'smooth'});
+  if(page==='home') renderHome();
+  if(page==='library') renderLibrary();
+  if(page==='quiz') { initQuizBuilder(); renderSheet(); }
+  if(page==='tools') {/* nothing */}
+  if(page==='progress') renderProgress();
+}
+
+function levelInfo(xp){
+  const levels=[{min:0,name:'سطح ۱ — شروع قدرتمند'},{min:100,name:'سطح ۲ — در مسیر پیشرفت'},{min:250,name:'سطح ۳ — یادگیرندهٔ فعال'},{min:500,name:'سطح ۴ — آمادهٔ امتحان'},{min:900,name:'سطح ۵ — حرفه‌ای'}];
+  let cur=levels[0], next=null; for(let i=0;i<levels.length;i++){ if(xp>=levels[i].min){cur=levels[i]; next=levels[i+1]||null;} }
+  const span = next ? (next.min-cur.min) : 300; const prog = next ? Math.max(0,Math.min(1,(xp-cur.min)/span)) : 1;
+  return {name:cur.name, prog};
+}
+function updateStatsUI(){
+  const s=state.stats;
+  $('statStreak').textContent = s.streak||0;
+  $('statDone').textContent = s.quizzes||0;
+  $('statAvg').textContent = ((s.quizzes||0) > 0 ? 'فعال' : '۰٪');
+  $('pStreak').textContent = s.streak||0;
+  $('pQuizzes').textContent = s.quizzes||0;
+  $('pOpened').textContent = s.opened||0;
+  $('pNotes').textContent = Object.keys(state.notes||{}).filter(k=>(state.notes[k]||'').trim()).length;
+  const li=levelInfo(state.xp||0);
+  $('levelName').textContent = li.name;
+  $('xpText').textContent = (state.xp||0)+' XP';
+  $('xpBar').style.width = Math.round(li.prog*100)+'%';
+}
+function bumpStreak(){
+  const today = new Date().toISOString().slice(0,10);
+  const s=state.stats;
+  if(s.lastDay===today) return;
+  if(s.lastDay){ const diff=Math.round((new Date(today)-new Date(s.lastDay))/(1000*60*60*24)); s.streak = diff===1 ? (s.streak||0)+1 : 1; }
+  else s.streak = 1;
+  s.lastDay=today; saveState(); updateStatsUI();
+}
+
+function subjectCardHTML(s){
+  const lessonCount = (s.lessons||[]).length;
+  return `<button class="subject" onclick="openSubject('${s.id}')" aria-label="درس ${esc(s.name)}">
+    <div class="subject-top"><div class="sub-ic" style="background:${s.color}22;border:1px solid ${s.color}44">${s.icon}</div><span class="pill">${lessonCount} درس</span></div>
+    <h4>${esc(s.name)}</h4><p>${esc(s.book||s.name)} — فصل‌ها و جزوه‌ها داخل برنامه.</p>
+    <div class="meta"><span>${(s.files||[]).length} فایل جزوه</span><span>مشاهده ←</span></div></button>`;
+}
+
+function renderHome(){
+  $('homeSubjects').innerHTML = SUBJECTS.map(subjectCardHTML).join('');
+}
+function openSubject(id){
+  state.lastSubject=id; saveState(); renderSubjectDetail(id); go('library');
+}
+function renderLibrary(){
+  const q = ($('searchInput').value||'').trim().toLowerCase();
+  const list = SUBJECTS.filter(s=>!q || s.name.toLowerCase().includes(q) || (s.book||'').toLowerCase().includes(q) || (s.lessons||[]).some(l=>l.toLowerCase().includes(q)));
+  $('librarySubjects').innerHTML = list.length ? list.map(subjectCardHTML).join('') : '<div class="empty">چیزی پیدا نشد.</div>';
+  renderSubjectDetail(state.lastSubject || SUBJECTS[0].id);
+}
+function prettyFileName(f){
+  const p=(f&&f.path)||''; const base=p.split(/\\|\//).pop()|| (f&&f.name)||'جزوه';
+  return decodeURIComponent(base).replace(/[_]+/g,' ').replace(/\.(pdf|zip)$/i,'').trim();
+}
+function renderSubjectDetail(id){
+  const s = subjectById(id); state.lastSubject=s.id; saveState();
+  $('subjectTitle').textContent = s.icon + ' ' + s.name;
+  $('subjectSubtitle').textContent = `کتاب: ${s.book} — ${s.lessons.length} درس/فصل در فهرست.`;
+  $('lessonList').innerHTML = s.lessons.map((name, i)=>{
+    const key = noteKey(s.id, i);
+    const has = ((state.notes||{})[key]||'').trim().length > 0;
+    return `<div class="item"><div class="right"><div class="num">${i+1}</div><div><b>${esc(name)}</b><span>${esc(s.book)} ${has ? '• یادداشت دارد' : ''}</span></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ${has?'primary':''}" onclick="openLessonNote('${s.id}',${i})">یادداشت</button></div></div>`;
+  }).join('') || '<div class="empty">فهرستی ثبت نشده.</div>';
+  const files = s.files||[];
+  $('fileList').innerHTML = files.length ? files.map((f,idx)=>{
+    const url = resolveJozveUrl(f.path);
+    return `
+    <div class="item"><div class="right"><div class="num" style="background:${s.color}22;color:${s.color}">PDF</div><div><b>${esc(prettyFileName(f))}</b><span>${esc(shortPath(f.path))}</span></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn primary" onclick="openFile('${s.id}',${idx})">نمایش جزوه</button>
+      <a class="btn" href="${esc(url)}" target="_blank" rel="noopener" style="text-decoration:none" onclick="trackOpen('${s.id}',${idx});">تب جدید</a>
+    </div></div>`;}).join('') : '<div class="empty">فایلی برای این درس ثبت نشده.</div>';
+  const hint = $('fileHint');
+  hint.style.display='block';
+  hint.innerHTML = 'نمایش جزوه فقط در حالت مشاهده است. روی گوشی/سیستمی که فایل PDF کنار برنامه نیست، جزوه بالا نمی‌آید (برای این حالت باید فایل‌ها را هم همراه برنامه قرار بدهی).';
+  const panel=$('lessonNotePanel'); if(panel) panel.style.display='none';
+  state.currentLessonIndex = null;
+}
+function noteKey(subjectId, lessonIndex){ return subjectId + '::' + lessonIndex; }
+function openLessonNote(subjectId, lessonIndex){
+  const s=subjectById(subjectId); state.lastSubject=subjectId; state.currentLessonIndex=lessonIndex; saveState();
+  const key = noteKey(subjectId, lessonIndex);
+  $('lessonNotePanel').style.display='block';
+  $('lessonNoteTitle').textContent = `یادداشت درس: ${s.lessons[lessonIndex]}`;
+  $('lessonNote').value = (state.notes||{})[key] || '';
+  $('noteStatus').textContent = ($('lessonNote').value.trim()? 'یادداشت ذخیره‌شده موجود است.' : 'هنوز یادداشتی ذخیره نشده.');
+  $('lessonNote').focus();
+}
+function shortPath(p){ try{ const parts=p.split(/\\|\//); return parts.slice(-3).join('/'); }catch(e){ return p; } }
+
+function resolveJozveUrl(raw){
+  const p = (raw||'').trim();
+  if(/^https?:\/\//i.test(p)) return p;
+  if(/^[a-zA-Z]:\\/.test(p) || p.startsWith('\\\\')) {
+    const fileUrl = 'file:///' + p.replace(/\\/g,'/').replace(/^\/+/, '');
+    try { return encodeURI(fileUrl).replace(/#/g,'%23'); } catch(e){ return fileUrl; }
+  }
+  const rel = p.replace(/^\.\/?/, '');
+  try {
+    const u = new URL(rel, window.location.href).href;
+    return encodeURI(u).replace(/%3A/g,':').replace(/%2F/g,'/').replace(/#/g,'%23');
+  } catch(e) { return rel; }
+}
+function openFileNewTab(subjectId, index){
+  const s=subjectById(subjectId); const f=(s.files||[])[index]; if(!f) return;
+  window.open(resolveJozveUrl(f.path), '_blank', 'noopener');
+}
+function trackOpen(subjectId, index){
+  const s=subjectById(subjectId); const f=(s.files||[])[index]; if(!f) return;
+  state.lastSubject=subjectId; state.lastFile={subjectId,index,path:f.path,name:f.name}; saveState();
+  state.stats.opened=(state.stats.opened||0)+1; saveState(); updateStatsUI(); bumpStreak();
+}
+
+const PDF_JS_URL = 'vendor/pdf.min.js';
+const PDF_WORKER_URL = 'vendor/pdf.worker.min.js';
+const pdfState = { doc:null, page:1, total:0, zoom:1, task:null, loadingTask:null, url:'' };
+
+function loadPdfJs(){
+  if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  return new Promise((resolve, reject)=>{
+    const s=document.createElement('script');
+    s.src = PDF_JS_URL;
+    s.onload = ()=>{
+      if(window.pdfjsLib){
+        try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(PDF_WORKER_URL, window.location.href).href; }
+        catch(e) { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDF_WORKER_URL; }
+        resolve(window.pdfjsLib);
+      } else reject(new Error('PDF renderer load shod'));
+    };
+    s.onerror = ()=>reject(new Error('PDF renderer load nashod'));
+    document.head.appendChild(s);
+  });
+}
+function showPdfError(msg, link){
+  $('pdfLoading').style.display='none';
+  $('pdfCanvas').style.display='none';
+  $('pdfFrameWrap').style.display='none';
+  const box=$('pdfError'); box.style.display='block';
+  box.innerHTML = '<b>جزوه بالا نیامد</b><br>' + esc(msg) + (link ? '<br><br><a class="btn primary" href="'+esc(link)+'" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;margin-top:8px">باز کردن جزوه در مرورگر</a>' : '');
+}
+async function renderPdfPage(){
+  if(!pdfState.doc || !window.pdfjsLib) return;
+  try{
+    const page = await pdfState.doc.getPage(pdfState.page);
+    const stage = $('pdfStage');
+    const avail = Math.max(260, (stage.clientWidth || 340) - 24);
+    const baseVp = page.getViewport({scale:1});
+    const baseScale = Math.min(avail / baseVp.width, 1.8);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+    const scale = baseScale * pdfState.zoom * dpr;
+    const vp = page.getViewport({scale});
+    const canvas = $('pdfCanvas');
+    const ctx = canvas.getContext('2d', {alpha:false});
+    if(pdfState.task){ try{ pdfState.task.cancel(); }catch(e){} }
+    canvas.width = Math.ceil(vp.width);
+    canvas.height = Math.ceil(vp.height);
+    canvas.style.width = Math.round(vp.width / dpr) + 'px';
+    canvas.style.height = Math.round(vp.height / dpr) + 'px';
+    canvas.style.display='block';
+    pdfState.task = page.render({canvasContext:ctx, viewport:vp});
+    await pdfState.task.promise;
+    $('pdfPageInfo').textContent = pdfState.page + ' / ' + pdfState.total;
+    $('pdfLoading').style.display='none';
+    $('pdfError').style.display='none';
+    $('pdfFrameWrap').style.display='none';
+    $('pdfControls').style.display='flex';
+  }catch(err){
+    if(err && err.name === 'RenderingCancelledException') return;
+    showPdfError('نمایش این صفحه ممکن نشد: ' + (err && err.message ? err.message : 'خطای ناشناخته'), pdfState.url);
+  }
+}
+function pdfStep(d){
+  if(!pdfState.doc) return;
+  const next = pdfState.page + d;
+  if(next < 1 || next > pdfState.total) return;
+  pdfState.page = next;
+  $('pdfLoading').style.display='block';
+  renderPdfPage();
+}
+function pdfZoom(d){
+  if(!pdfState.doc) return;
+  pdfState.zoom = Math.max(0.6, Math.min(2.4, +(pdfState.zoom + d).toFixed(2)));
+  renderPdfPage();
+}
+async function loadPdfViewer(candidates, displayName){
+  // reset previous document
+  if(pdfState.loadingTask){ try{ pdfState.loadingTask.destroy(); }catch(e){} }
+  if(pdfState.task){ try{ pdfState.task.cancel(); }catch(e){} }
+  pdfState.doc=null; pdfState.page=1; pdfState.total=0; pdfState.zoom=1;
+  $('pdfCanvas').style.display='none';
+  $('pdfError').style.display='none';
+  $('pdfFrameWrap').style.display='none';
+  $('pdfControls').style.display='none';
+  $('pdfLoading').style.display='block';
+  $('pdfLoading').textContent = 'در حال بارگذاری جزوه از اینترنت...';
+  const list = [...new Set((candidates||[]).filter(Boolean))];
+  const primary = list[0] || '';
+  const btn = $('viewerOpenTabBtn');
+  if(btn){ btn.href = primary; btn.style.display = primary ? 'inline-flex':'none'; }
+  try{
+    await loadPdfJs();
+    let doc = null;
+    for(const url of list){
+      try{
+        pdfState.loadingTask = window.pdfjsLib.getDocument({url, withCredentials:false, disableAutoFetch:false});
+        doc = await pdfState.loadingTask.promise;
+        pdfState.url = url;
+        break;
+      }catch(err){
+        if(pdfState.loadingTask){ try{ pdfState.loadingTask.destroy(); }catch(e){} }
+      }
+    }
+    if(!doc) throw new Error('بارگذاری PDF از سرور ممکن نشد (اتصال اینترنت را چک کن).');
+    pdfState.doc = doc;
+    pdfState.total = doc.numPages;
+    pdfState.page = 1;
+    await renderPdfPage();
+    $('viewerNotice').textContent = 'در حال نمایش آنلاین داخل برنامه: ' + displayName + ' — صفحه ' + pdfState.page + ' از ' + pdfState.total;
+  }catch(err){
+    // fallback: iframe (works in desktop Electron for local files)
+    let shown=false;
+    for(const url of list){
+      if(url.startsWith('file:///')){
+        $('pdfFrameWrap').style.display='block';
+        $('pdfFrame').src = url;
+        shown=true; break;
+      }
+    }
+    if(!shown){
+      showPdfError((err && err.message) ? err.message : 'خطا در بارگذاری جزوه', primary);
+      $('viewerNotice').textContent = 'اگر اینترنت قطع است یا صفحه آپلود نشده، پیام خطا بالا نمایش داده می‌شود.';
+    }
+  }
+}
+
+
+function openCurrentInNewTab(){
+  const lf = state.lastFile; if(!lf) return;
+  openFileNewTab(lf.subjectId, lf.index);
+}
+
+function saveNote(){
+  const id = state.lastSubject; const idx = state.currentLessonIndex;
+  if(idx===null || idx===undefined){ toast('اول یک درس را برای یادداشت انتخاب کن.'); return; }
+  const key = noteKey(id, idx);
+  state.notes[key] = $('lessonNote').value || '';
+  saveState(); updateStatsUI(); renderSubjectDetail(id); openLessonNote(id, idx);
+  $('noteStatus').textContent = state.notes[key].trim() ? 'یادداشت ذخیره شد.' : 'یادداشت خالی ذخیره شد.';
+  bumpStreak(); toast('یادداشت درس ذخیره شد');
+}
+function clearNote(){
+  if(state.currentLessonIndex===null || state.currentLessonIndex===undefined) return;
+  $('lessonNote').value=''; saveNote();
+}
+
+
+function openFile(subjectId, index){
+  const s=subjectById(subjectId); const f=(s.files||[])[index]; if(!f) return;
+  trackOpen(subjectId, index);
+  $('viewerInfo').textContent = `در حال نمایش: ${f.name} (${s.name})`;
+  const candidates = [];
+  if(f.path) candidates.push(resolveJozveUrl(f.path));
+  if(f.localPath) candidates.push(resolveJozveUrl(f.localPath));
+  go('viewer');
+  loadPdfViewer(candidates, f.name);
+  toast('در حال باز کردن جزوه آنلاین...');
+}
+
+
+function openCurrentExternal(){
+  toast('دانلود/باز کردن خارجی غیرفعال است. فقط نمایش داخل برنامه مجاز است.');
+}
+
+// ===== Quiz builder (teacher, A4) =====
+function defaultQuiz(){
+  const today = todayFa();
+  return {
+    title: 'آزمون کلاسی پایه هشتم',
+    subjectId: state.lastSubject || SUBJECTS[0].id,
+    teacher: '',
+    className: '',
+    date: today,
+    duration: '۳۰ دقیقه',
+    studentLine: 'نام و نام خانوادگی: ........................................',
+    mode: 'mixed',
+    questions: [
+      {type:'choice', text:'حاصل (−7) + (−5) کدام است؟', options:['−12','−2','12','2'], answer:'گزینه ۱'},
+      {type:'choice', text:'کدام عدد اول است؟', options:['۹','۱۵','۱۷','۲۱'], answer:'گزینه ۳'},
+      {type:'desc', text:'عدد ۷۲ را به عوامل اول تجزیه کنید و شمارنده‌های آن را بنویسید.', options:['','','',''], answer:''},
+      {type:'desc', text:'ب.م.م و ک.م.م دو عدد ۲۴ و ۳۶ را به دست آورید.', options:['','','',''], answer:''}
+    ]
+  };
+}
+function initQuizBuilder(){
+  if(!state.quiz || !Array.isArray(state.quiz.questions)) state.quiz = defaultQuiz();
+  // fill subject select
+  const sel=$('qSubject');
+  sel.innerHTML = SUBJECTS.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
+  sel.value = subjectById(state.quiz.subjectId).id;
+  $('qTitle').value = state.quiz.title||'';
+  $('qTeacher').value = state.quiz.teacher||'';
+  $('qClass').value = state.quiz.className||'';
+  $('qDate').value = state.quiz.date||todayFa();
+  $('qTime').value = state.quiz.duration||'';
+  $('qStudent').value = state.quiz.studentLine||'';
+  $('qMode').value = state.quiz.mode||'mixed';
+  bindQuizInputs();
+  renderQuestionEditor();
+}
+function bindQuizInputs(){
+  const map = [['qTitle','title'],['qSubject','subjectId'],['qTeacher','teacher'],['qClass','className'],['qDate','date'],['qTime','duration'],['qStudent','studentLine'],['qMode','mode']];
+  map.forEach(([id,key])=>{
+    const el=$(id); if(!el || el._bound) return; el._bound=true;
+    el.addEventListener('input', ()=>{ syncQuizFromInputs(); saveQuiz(); renderSheet(); });
+    el.addEventListener('change', ()=>{ syncQuizFromInputs(); saveQuiz(); renderSheet(); });
+  });
+}
+function syncQuizFromInputs(){
+  if(!state.quiz) state.quiz = defaultQuiz();
+  state.quiz.title=$('qTitle').value;
+  state.quiz.subjectId=$('qSubject').value;
+  state.quiz.teacher=$('qTeacher').value;
+  state.quiz.className=$('qClass').value;
+  state.quiz.date=$('qDate').value;
+  state.quiz.duration=$('qTime').value;
+  state.quiz.studentLine=$('qStudent').value;
+  state.quiz.mode=$('qMode').value;
+}
+function addQuestion(){
+  syncQuizFromInputs();
+  state.quiz.questions.push({type:'desc', text:'', options:['','','',''], answer:''});
+  saveQuiz(); renderQuestionEditor(); renderSheet();
+}
+function addSampleQuestions(){
+  syncQuizFromInputs();
+  const s = subjectById(state.quiz.subjectId);
+  const samples = {
+    riyazi:[
+      {type:'choice', text:'کدام عدد اول است؟', options:['۲۱','۲۹','۳۹','۵۱'], answer:'۲۹'},
+      {type:'desc', text:'عدد ۶۰ را تجزیه کنید و ب.م.م و ک.م.م ۱۲ و ۱۸ را به دست آورید.', options:['','','',''], answer:''}
+    ],
+    olom:[
+      {type:'choice', text:'کدام‌یک تغییر شیمیایی است؟', options:['ذوب یخ','تبخیر آب','زنگ‌زدن آهن','شکستن شیشه'], answer:'زنگ‌زدن آهن'},
+      {type:'desc', text:'تفاوت تغییر فیزیکی و شیمیایی را با یک مثال بنویسید.', options:['','','',''], answer:''}
+    ],
+    farsi:[
+      {type:'choice', text:'در «علم مانند نور است» چه آرایه‌ای به کار رفته؟', options:['کنایه','تشبیه','جناس','تضاد'], answer:'تشبیه'},
+      {type:'desc', text:'نهاد و فعل را در جملهٔ «دانش‌آموزان با دقت درس خواندند» مشخص کنید.', options:['','','',''], answer:''}
+    ],
+    arabi:[
+      {type:'choice', text:'معنای «ذهبَ» چیست؟', options:['نوشت','نشست','رفت','خواند'], answer:'رفت'},
+      {type:'desc', text:'جملهٔ «أنا طالبٌ» را به فارسی ترجمه کنید.', options:['','','',''], answer:''}
+    ],
+    dini:[
+      {type:'choice', text:'به یگانگی خداوند چه می‌گویند؟', options:['نبوت','عدل','توحید','معاد'], answer:'توحید'},
+      {type:'desc', text:'دو نمونه از راه‌های ارتباط با خدا را بنویسید.', options:['','','',''], answer:''}
+    ],
+    ejtemaei:[
+      {type:'choice', text:'کدام مورد یک جهت اصلی است؟', options:['شمال','شمال‌شرقی','جنوب‌غربی','جنوب‌شرقی'], answer:'شمال'},
+      {type:'desc', text:'دو نمونه از خدمات دولت را بنویسید.', options:['','','',''], answer:''}
+    ],
+    zaban:[
+      {type:'choice', text:'Which one is a nationality?', options:['Iranian','Tehran','Monday','Book'], answer:'Iranian'},
+      {type:'desc', text:'Write two sentences about your abilities (I can ...).', options:['','','',''], answer:''}
+    ],
+    qaran:[
+      {type:'desc', text:'معنای یک آیهٔ کوتاه از درس‌های قرآن را بنویسید.', options:['','','',''], answer:''}
+    ]
+  };
+  (samples[s.id] || samples.riyazi).forEach(q=>state.quiz.questions.push(JSON.parse(JSON.stringify(q))));
+  saveQuiz(); renderQuestionEditor(); renderSheet(); toast('سؤال نمونه اضافه شد');
+}
+function clearQuestions(){
+  if(!confirm('همهٔ سؤال‌ها پاک شوند؟')) return;
+  syncQuizFromInputs();
+  state.quiz.questions = [];
+  saveQuiz(); renderQuestionEditor(); renderSheet();
+}
+function removeQuestion(i){ state.quiz.questions.splice(i,1); saveQuiz(); renderQuestionEditor(); renderSheet(); }
+function moveQuestion(i,dir){
+  const j=i+dir; if(j<0||j>=state.quiz.questions.length) return;
+  const a=state.quiz.questions; [a[i],a[j]]=[a[j],a[i]]; saveQuiz(); renderQuestionEditor(); renderSheet();
+}
+function updateQuestion(i, field, value){
+  state.quiz.questions[i][field]=value;
+  saveQuiz(); renderSheet();
+}
+function updateOption(i, oi, value){
+  state.quiz.questions[i].options[oi]=value;
+  saveQuiz(); renderSheet();
+}
+function renderQuestionEditor(){
+  const box=$('questionEditor');
+  const qs = (state.quiz && state.quiz.questions) || [];
+  if(!qs.length){ box.innerHTML='<div class="empty">هنوز سؤالی اضافه نشده. روی «+ سؤال جدید» بزن.</div>'; return; }
+  box.innerHTML = qs.map((q,i)=>{
+    const opts = (q.options||['','','','']).map((op,oi)=>`<input class="input" placeholder="گزینه ${oi+1}" value="${esc(op)}" oninput="updateOption(${i},${oi},this.value)" />`).join('');
+    return `<div class="question" style="background:var(--surface2)">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+        <div class="q-meta"><span class="pill">سؤال ${i+1}</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <select class="input" style="width:auto;min-width:150px" onchange="updateQuestion(${i},'type',this.value);renderQuestionEditor();renderSheet()">
+            <option value="choice" ${q.type==='choice'?'selected':''}>چهارگزینه‌ای</option>
+            <option value="desc" ${q.type!=='choice'?'selected':''}>تشریحی</option>
+          </select>
+          <button class="btn" onclick="moveQuestion(${i},-1)">بالا</button>
+          <button class="btn" onclick="moveQuestion(${i},1)">پایین</button>
+          <button class="btn danger" onclick="removeQuestion(${i})">حذف</button>
+        </div>
+      </div>
+      <div class="field"><label>متن سؤال</label><textarea class="input" oninput="updateQuestion(${i},'text',this.value)">${esc(q.text||'')}</textarea></div>
+      ${q.type==='choice' ? `<div style="margin-top:10px"><label class="muted" style="font-size:12px;display:block;margin-bottom:6px">گزینه‌ها</label><div class="quiz-setup" style="grid-template-columns:repeat(2,minmax(0,1fr))">${opts}</div></div>` : `<div class="muted" style="margin-top:10px;font-size:12px">در حالت تشریحی، در برگهٔ چاپ جای پاسخ خالی قرار می‌گیرد.</div>`}
+    </div>`;
+  }).join('');
+}
+function renderSheet(){
+  if(!state.quiz) state.quiz = defaultQuiz();
+  syncQuizFromInputs();
+  const qz = state.quiz;
+  const sub = subjectById(qz.subjectId);
+  $('sTitle').textContent = qz.title || 'آزمون';
+  $('sSub').textContent = 'درس: ' + sub.name + (sub.book && sub.book!==sub.name ? ` (${sub.book})` : '');
+  $('sSchool').textContent = 'مدرسه / کلاس: ' + (qz.className || '................................');
+  $('sTeacher').textContent = 'معلم: ' + (qz.teacher || '................................');
+  $('sDate').textContent = 'تاریخ: ' + (qz.date || '................................');
+  $('sStudent').textContent = qz.studentLine || 'نام و نام خانوادگی: ........................................';
+  $('sTime').textContent = 'مدت آزمون: ' + (qz.duration || '................................');
+  const qs = qz.questions || [];
+  $('sCount').textContent = 'تعداد سؤال: ' + qs.length.toLocaleString('fa-IR');
+  $('sheetQuestions').innerHTML = qs.length ? qs.map((q,i)=>{
+    const text = esc(q.text || '..............................................................');
+    if(q.type==='choice'){
+      const opts=(q.options||['','','','']).map((op,oi)=>`<div>${'ابجد'[oi] || (oi+1)}) ${esc(op||'..............')}</div>`).join('');
+      return `<div class="sheet-q"><div class="q">${i+1}- ${text}</div><div class="sheet-opts">${opts}</div></div>`;
+    }
+    return `<div class="sheet-q"><div class="q">${i+1}- ${text}</div><div class="sheet-answer-line">پاسخ: ..............................................................................................................................</div><div class="sheet-answer-line">....................................................................................................................................................</div></div>`;
+  }).join('') : '<div class="sheet-q"><div class="q">سؤالی اضافه نشده است.</div></div>';
+}
+function printSheet(){
+  renderSheet();
+  // mark quiz page as print target
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('print-active'));
+  document.getElementById('quiz').classList.add('print-active');
+  const prevTitle = document.title;
+  document.title = (state.quiz && state.quiz.title ? state.quiz.title : 'آزمون') + ' - درسیا';
+  bumpStreak();
+  state.stats.quizzes = (state.stats.quizzes||0) + 1;
+  state.xp = (state.xp||0) + 10;
+  saveState(); updateStatsUI();
+  window.print();
+  setTimeout(()=>{ document.title = prevTitle; document.querySelectorAll('.page').forEach(p=>p.classList.remove('print-active')); }, 300);
+}
+
+// ===== Math tools =====
+function clearToolOut(id){ const o=$(id); if(o){o.style.display='none'; o.innerHTML='';} }
+function showOut(id, html){ const el=$(id); el.style.display='block'; el.innerHTML=html; }
+function isPrimeNum(n){
+  n=Math.floor(Number(n)); if(n<2) return false; if(n===2) return true; if(n%2===0) return false;
+  for(let i=3;i*i<=n;i+=2) if(n%i===0) return false; return true;
+}
+function primeFactors(n){
+  n=Math.floor(Number(n)); const res=[]; let d=2;
+  while(n>1){ while(n%d===0){res.push(d); n=n/d;} d = d===2?3:d+2; if(d*d>n){ if(n>1) res.push(n); break; } }
+  return res;
+}
+function factorCounts(factors){ const map=new Map(); factors.forEach(f=>map.set(f,(map.get(f)||0)+1)); return [...map.entries()].sort((a,b)=>a[0]-b[0]); }
+function divisorsOf(n){ n=Math.floor(Number(n)); const small=[], big=[]; for(let i=1;i*i<=n;i++){ if(n%i===0){ small.push(i); if(i*i!==n) big.push(n/i);} } return small.concat(big.reverse()); }
+function gcd(a,b){ a=Math.abs(Math.floor(a)); b=Math.abs(Math.floor(b)); while(b){ [a,b]=[b,a%b]; } return a; }
+function lcm(a,b){ a=Math.abs(Math.floor(a)); b=Math.abs(Math.floor(b)); if(!a||!b) return 0; return Math.abs((a/gcd(a,b))*b); }
+function fmtFactorization(n){ const counts=factorCounts(primeFactors(n)); if(!counts.length) return String(n); return counts.map(([p,c])=>c===1?String(p):`${p}<sup>${c}</sup>`).join(' × '); }
+
+function analyzeNumber(){
+  const n=Math.floor(Number($('toolN').value));
+  if(!Number.isFinite(n)||n<1||n>1000000){ showOut('toolOut','لطفاً یک عدد صحیح بین ۱ تا ۱,۰۰۰,۰۰۰ وارد کن.'); return; }
+  const prime=isPrimeNum(n); const divs=divisorsOf(n); const sum=divs.reduce((a,b)=>a+b,0);
+  const type = n===1 ? 'نه اول است و نه مرکب' : (prime?'عدد اول':'عدد مرکب');
+  showOut('toolOut', `<b>نتیجهٔ تحلیل عدد ${n.toLocaleString('fa-IR')}</b><br>نوع عدد: <b>${type}</b><br>زوج/فرد: <b>${n%2===0?'زوج':'فرد'}</b><br>تجزیه به عوامل اول: <b dir="ltr" style="display:inline-block">${fmtFactorization(n)}</b><br>تعداد شمارنده‌ها: <b>${divs.length.toLocaleString('fa-IR')}</b><br>مجموع شمارنده‌ها: <b>${sum.toLocaleString('fa-IR')}</b><br>شمارنده‌ها: <span dir="ltr" style="display:inline-block">${divs.join(' , ')}</span>`);
+}
+function checkPrime(){
+  const n=Math.floor(Number($('primeN').value));
+  if(!Number.isFinite(n)||n<1||n>10000000){ showOut('primeOut','لطفاً یک عدد صحیح بین ۱ تا ۱۰,۰۰۰,۰۰۰ وارد کن.'); return; }
+  if(n===1){ showOut('primeOut','عدد ۱ <b>نه اول است و نه مرکب</b>.'); return; }
+  const prime=isPrimeNum(n);
+  if(prime){ showOut('primeOut', `عدد <b>${n.toLocaleString('fa-IR')}</b> <b style="color:var(--ok)">اول است</b>.`); return; }
+  let factor=0; if(n%2===0) factor=2; else { for(let i=3;i*i<=n;i+=2){ if(n%i===0){ factor=i; break; } } }
+  showOut('primeOut', `عدد <b>${n.toLocaleString('fa-IR')}</b> <b style="color:var(--danger)">اول نیست</b> (مرکب است).<br>نمونه شمارنده: <b>${factor.toLocaleString('fa-IR')}</b> (${n.toLocaleString('fa-IR')} = ${factor.toLocaleString('fa-IR')} × ${(n/factor).toLocaleString('fa-IR')})`);
+}
+function factorizeNumber(){
+  const n=Math.floor(Number($('factorN').value));
+  if(!Number.isFinite(n)||n<1||n>1000000){ showOut('factorOut','لطفاً یک عدد صحیح بین ۱ تا ۱,۰۰۰,۰۰۰ وارد کن.'); return; }
+  const factors=primeFactors(n); const divs=divisorsOf(n);
+  showOut('factorOut', `<b>عدد ${n.toLocaleString('fa-IR')}</b><br>تجزیه به عوامل اول: <b dir="ltr" style="display:inline-block">${fmtFactorization(n)}</b><br>عوامل اول: <span dir="ltr" style="display:inline-block">${factors.length?factors.join(' × '):'—'}</span><br>شمارنده‌ها (${divs.length} تا): <span dir="ltr" style="display:inline-block">${divs.join(' , ')}</span>`);
+}
+function calcGcdLcm(){
+  const a=Math.floor(Number($('gcdA').value)); const b=Math.floor(Number($('gcdB').value));
+  if(!Number.isFinite(a)||!Number.isFinite(b)||a<1||b<1||a>100000000||b>100000000){ showOut('gcdOut','لطفاً دو عدد صحیح مثبت معتبر وارد کن.'); return; }
+  const g=gcd(a,b), l=lcm(a,b);
+  showOut('gcdOut', `برای <b>${a.toLocaleString('fa-IR')}</b> و <b>${b.toLocaleString('fa-IR')}</b>:<br>ب.م.م (بزرگ‌ترین شمارندهٔ مشترک): <b>${g.toLocaleString('fa-IR')}</b><br>ک.م.م (کوچک‌ترین مضرب مشترک): <b>${l.toLocaleString('fa-IR')}</b><br><span class="muted">بررسی: ${g.toLocaleString('fa-IR')} × ${l.toLocaleString('fa-IR')} = ${(g*l).toLocaleString('fa-IR')}</span>`);
+}
+function runSieve(){
+  const n=Math.floor(Number($('sieveN').value));
+  if(!Number.isFinite(n)||n<2||n>5000){ showOut('sieveOut','لطفاً عددی بین ۲ تا ۵۰۰۰ وارد کن.'); $('sieveGrid').innerHTML=''; return; }
+  const isPrime = Array(n+1).fill(true); isPrime[0]=false; if(n>=1) isPrime[1]=false;
+  for(let p=2;p*p<=n;p++){ if(isPrime[p]){ for(let m=p*p;m<=n;m+=p) isPrime[m]=false; } }
+  const primes=[]; for(let i=2;i<=n;i++) if(isPrime[i]) primes.push(i);
+  showOut('sieveOut', `عددهای اول تا <b>${n.toLocaleString('fa-IR')}</b>: <b>${primes.length.toLocaleString('fa-IR')}</b> عدد.<br><span dir="ltr" style="display:inline-block;line-height:2">${primes.join(' , ')}</span>`);
+  const grid=$('sieveGrid'); let html=''; const limit=Math.min(n,300);
+  for(let i=1;i<=limit;i++){
+    const p=isPrime[i]; const style=p?'background:rgba(126,224,196,.16);border:1px solid rgba(126,224,196,.35);color:var(--text);font-weight:700;':'background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--muted);';
+    const mark=i===1?'opacity:.55;':''; html += `<div style="padding:8px 4px;text-align:center;border-radius:10px;${style}${mark}">${i}</div>`;
+  }
+  if(n>limit) html += `<div style="grid-column:1/-1;color:var(--muted);font-size:12px;margin-top:4px">نمایش جدولی فقط تا ${limit} برای سبک ماندن برنامه نشان داده شده (لیست کامل بالا هست).</div>`;
+  grid.innerHTML = html;
+}
+
+// ===== Progress / support / init =====
+function renderProgress(){ updateStatsUI(); }
+function resetProgress(){
+  if(!confirm('آمار ذخیره‌شده پاک شود؟')) return;
+  state.stats={quizzes:0,opened:0,streak:0,lastDay:null}; state.xp=0; saveState(); updateStatsUI(); toast('آمار پاک شد');
+}
+function openSupport(){ window.open(SUPPORT_URL,'_blank','noopener'); }
+async function copySupportId(){
+  try{ await navigator.clipboard.writeText(SUPPORT_ID); toast('آیدی کپی شد: ' + SUPPORT_ID); }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=SUPPORT_ID; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); toast('آیدی کپی شد'); }catch(err){ prompt('آیدی پشتیبانی:', SUPPORT_ID);} document.body.removeChild(ta); }
+}
+
+function init(){
+  applyTheme(); applyLowEffects();
+  updateStatsUI();
+  renderHome(); renderLibrary();
+  renderSubjectDetail(state.lastSubject || SUBJECTS[0].id);
+  initQuizBuilder(); renderSheet();
+  // ensure pages correct
+  go('home');
+}
+function attachRipples(){
+  const handler = function(e){
+    const t = e.target.closest('.btn,.icon-btn,.quick,.subject,.quiz-card,.nav button,.opt');
+    if(!t) return;
+    const rect=t.getBoundingClientRect();
+    const r = document.createElement('span');
+    r.className='ripple';
+    const size=Math.max(rect.width,rect.height);
+    r.style.width=r.style.height=size+'px';
+    const x = (e.clientX ?? (e.touches && e.touches[0] && e.touches[0].clientX) ?? (rect.left + rect.width/2)) - rect.left - size/2;
+    const y = (e.clientY ?? (e.touches && e.touches[0] && e.touches[0].clientY) ?? (rect.top + rect.height/2)) - rect.top - size/2;
+    r.style.left=x+'px';
+    r.style.top=y+'px';
+    t.appendChild(r);
+    t.classList.remove('clicked-pulse');
+    void t.offsetWidth;
+    t.classList.add('clicked-pulse');
+    setTimeout(()=>r.remove(), 650);
+  };
+  document.addEventListener('click', handler, {passive:true});
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{ init(); attachRipples();
+  let _rz; window.addEventListener('resize', ()=>{ clearTimeout(_rz); _rz=setTimeout(()=>{ if(pdfState.doc) renderPdfPage(); }, 220); }); });
+  </script>
+</body>
+</html>
