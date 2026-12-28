@@ -96,7 +96,18 @@
     .sheet-footer{margin-top:12px;padding-top:8px;border-top:1px solid #d7e2df;font-size:11px;color:#556;display:flex;justify-content:space-between;gap:10px}
     .print-note{color:var(--muted);font-size:12px;line-height:1.9;margin-top:10px}
     @media (max-width:1100px){.hero,.grid2,.split{grid-template-columns:1fr}.subjects{grid-template-columns:repeat(2,minmax(0,1fr))}.quiz-cards,.quiz-setup{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media (max-width:860px){.layout{grid-template-columns:1fr}.sidebar{position:static}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.scene-wrap{min-height:290px}}
+    @media (max-width:860px){
+      .layout{grid-template-columns:1fr}
+      .sidebar{display:none}
+      .app{padding-bottom:104px}
+      .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .scene-wrap{min-height:290px}
+      .mobile-dock{position:fixed;bottom:max(10px, env(safe-area-inset-bottom));left:10px;right:10px;max-width:560px;margin-inline:auto;display:flex;gap:6px;padding:8px;border-radius:20px;background:rgba(16,28,32,.94);border:1px solid var(--line);z-index:50;box-shadow:var(--shadow);overflow-x:auto;-webkit-overflow-scrolling:touch}
+      [data-theme="light"] .mobile-dock{background:rgba(255,255,255,.96)}
+      .mobile-dock button{flex:1;min-width:56px;border:0;background:transparent;color:var(--muted);padding:10px 4px;border-radius:14px;font-size:11px;font-family:var(--font)}
+      .mobile-dock button span{display:block;font-size:18px;margin-bottom:4px}
+      .mobile-dock button.active{background:rgba(126,224,196,.10);color:var(--text)}
+    }
     @media (max-width:640px){
   .app{padding:10px 10px 104px}
   .brand p{display:none}
@@ -117,11 +128,6 @@
   .sheet-meta{grid-template-columns:1fr}
   .sheet-opts{grid-template-columns:1fr}
   .a4-sheet{width:100%;min-height:auto;padding:14px}
-  .mobile-dock{position:fixed;bottom:max(10px, env(safe-area-inset-bottom));left:10px;right:10px;display:flex;gap:6px;padding:8px;border-radius:20px;background:rgba(16,28,32,.94);border:1px solid var(--line);z-index:50;box-shadow:var(--shadow);overflow-x:auto;-webkit-overflow-scrolling:touch}
-  [data-theme="light"] .mobile-dock{background:rgba(255,255,255,.96)}
-  .mobile-dock button{flex:1;min-width:56px;border:0;background:transparent;color:var(--muted);padding:10px 4px;border-radius:14px;font-size:11px;font-family:var(--font)}
-  .mobile-dock button span{display:block;font-size:18px;margin-bottom:4px}
-  .mobile-dock button.active{background:rgba(126,224,196,.10);color:var(--text)}
 }
 .mobile-show{display:none}
 @media (max-width:860px){.mobile-show{display:inline-flex}}
@@ -245,6 +251,30 @@
     .clicked-pulse{animation:clickedPulse .35s ease}
     @keyframes clickedPulse{0%{box-shadow:0 0 0 0 rgba(126,224,196,.0)}40%{box-shadow:0 0 0 6px rgba(126,224,196,.18)}100%{box-shadow:0 0 0 0 rgba(126,224,196,.0)}}
 
+    /* PDF viewer (view-only canvas, mobile friendly) */
+    #pdfControls{display:none;margin-bottom:10px;align-items:center;justify-content:space-between;gap:8px}
+    #pdfControls.show{display:flex}
+    .pdf-nav,.pdf-zoom{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+    .pdf-zoom .btn{min-width:42px;padding:10px 12px}
+    .pdf-zoom .pill{font-family:var(--font);cursor:pointer;min-width:58px;text-align:center}
+    #pdfControls .btn:disabled{opacity:.4;cursor:not-allowed}
+    #pdfStage{width:100%;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);border-radius:16px;background:#0b1417;padding:10px;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+    [data-theme="light"] #pdfStage{background:#eef4f3}
+    #pdfCanvas{display:none;margin:0 auto;flex:0 0 auto;max-width:none;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);background:#fff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+    @media (max-width:640px){
+      #pdfControls.show{display:grid;grid-template-columns:1fr;gap:8px}
+      .pdf-nav{justify-content:space-between}
+      .pdf-nav .btn{padding:10px 10px}
+      .pdf-zoom{justify-content:center}
+      .pdf-zoom .btn{min-width:48px}
+      #pdfStage{min-height:300px;padding:8px}
+      #viewer .section-head{margin-bottom:10px}
+      #viewer .section-head h3{font-size:18px}
+      #viewer .section-head p{font-size:12.5px;margin-top:3px}
+      #viewer .notice{font-size:12px;padding:10px 12px;line-height:1.8}
+      #viewer.viewer-ready > .card > .notice{display:none}
+    }
+
     @media print{
       body{background:#fff !important}
       .topbar,.sidebar,.mobile-dock,.hero,.no-print,.toast{display:none !important}
@@ -264,7 +294,7 @@
 <body>
   <div class="app" id="appRoot">
     <header class="topbar no-print">
-      <div class="brand"><div class="logo" aria-hidden="true">🎓</div><div><h1>درسیا</h1><p>دستیار آموزش و آزمون پایه هشتم <span style="opacity:.7;font-size:10px">(نسخه ۷ · آنلاین)</span></p></div></div>
+      <div class="brand"><div class="logo" aria-hidden="true">🎓</div><div><h1>درسیا</h1><p>دستیار آموزش و آزمون پایه هشتم <span style="opacity:.7;font-size:10px">(نسخه ۸ · آنلاین)</span></p></div></div>
       <div class="top-actions">
         <button class="icon-btn" onclick="openSupport()" title="پشتیبانی در ایتا" aria-label="پشتیبانی در ایتا">💬</button>
         <button class="icon-btn" id="btnLow" onclick="toggleLowEffects()" title="حالت سبک" aria-label="حالت سبک">⚡</button>
@@ -514,17 +544,22 @@
               </div>
             </div>
             <div class="notice no-print" style="margin-bottom:12px">جزوه‌ها مستقیم از نسخهٔ آنلاین داخل سایت بارگذاری می‌شوند و نیازی به فایل روی گوشی ندارند. فقط مشاهده فعال است (دکمه دانلود وجود ندارد).</div>
-            <div class="toolbar no-print" id="pdfControls" style="display:none;margin-bottom:10px;align-items:center;gap:8px">
-              <button class="btn" onclick="pdfStep(-1)" aria-label="صفحه قبلی">◀ صفحه قبل</button>
-              <span class="pill" id="pdfPageInfo">۱ / ۱</span>
-              <button class="btn" onclick="pdfStep(1)" aria-label="صفحه بعدی">صفحه بعد ▶</button>
-              <button class="btn" onclick="pdfZoom(-0.15)" aria-label="کوچک‌نمایی">−</button>
-              <button class="btn" onclick="pdfZoom(0.15)" aria-label="بزرگ‌نمایی">+</button>
+            <div class="toolbar no-print" id="pdfControls">
+              <div class="pdf-nav">
+                <button class="btn" id="pdfPrev" onclick="pdfStep(-1)" aria-label="صفحه قبلی">◀ صفحه قبل</button>
+                <span class="pill" id="pdfPageInfo">۱ / ۱</span>
+                <button class="btn" id="pdfNext" onclick="pdfStep(1)" aria-label="صفحه بعدی">صفحه بعد ▶</button>
+              </div>
+              <div class="pdf-zoom">
+                <button class="btn" onclick="pdfZoom(-0.15)" aria-label="کوچک‌نمایی">−</button>
+                <button class="pill" id="pdfZoomInfo" onclick="pdfResetZoom()" aria-label="بازنشانی بزرگ‌نمایی" title="بازنشانی بزرگ‌نمایی">۱۰۰٪</button>
+                <button class="btn" onclick="pdfZoom(0.15)" aria-label="بزرگ‌نمایی">+</button>
+              </div>
             </div>
-            <div id="pdfStage" style="width:100%;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);border-radius:16px;background:#0b1417;padding:10px;overflow:auto">
+            <div id="pdfStage">
               <div id="pdfLoading" class="muted" style="display:none;padding:18px;text-align:center;line-height:2">در حال بارگذاری جزوه از اینترنت...</div>
               <div id="pdfError" class="notice" style="display:none;max-width:560px;text-align:center;line-height:2"></div>
-              <canvas id="pdfCanvas" style="display:none;max-width:100%;height:auto;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);background:#fff"></canvas>
+              <canvas id="pdfCanvas" aria-label="صفحه جزوه"></canvas>
               <div id="pdfFrameWrap" style="display:none;width:100%">
                 <iframe id="pdfFrame" class="viewer" title="نمایش جزوه" style="height:62vh;min-height:340px;border:0"></iframe>
               </div>
@@ -735,7 +770,16 @@ function trackOpen(subjectId, index){
 
 const PDF_JS_URL = 'vendor/pdf.min.js';
 const PDF_WORKER_URL = 'vendor/pdf.worker.min.js';
-const pdfState = { doc:null, page:1, total:0, zoom:1, task:null, loadingTask:null, url:'' };
+const pdfState = { doc:null, page:1, total:0, zoom:1, task:null, loadingTask:null, url:'', seq:0, stageW:0 };
+const PDF_MIN_ZOOM = 0.6, PDF_MAX_ZOOM = 2.4;
+function pdfSetControls(show){
+  $('pdfControls').classList.toggle('show', !!show);
+  const v = $('viewer'); if(v) v.classList.toggle('viewer-ready', !!show);
+}
+function pdfZoomLabel(){
+  const el = $('pdfZoomInfo');
+  if(el) el.textContent = Math.round(pdfState.zoom * 100).toLocaleString('fa-IR') + '٪';
+}
 
 function loadPdfJs(){
   if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
@@ -757,37 +801,53 @@ function showPdfError(msg, link){
   $('pdfLoading').style.display='none';
   $('pdfCanvas').style.display='none';
   $('pdfFrameWrap').style.display='none';
+  pdfSetControls(false);
   const box=$('pdfError'); box.style.display='block';
   box.innerHTML = '<b>جزوه بالا نیامد</b><br>' + esc(msg);
 }
-async function renderPdfPage(){
+async function renderPdfPage(opts){
   if(!pdfState.doc || !window.pdfjsLib) return;
+  const seq = ++pdfState.seq;
+  const keepScroll = !!(opts && opts.keepScroll);
   try{
     const page = await pdfState.doc.getPage(pdfState.page);
+    if(seq !== pdfState.seq) return;
     const stage = $('pdfStage');
-    const avail = Math.max(260, (stage.clientWidth || 340) - 24);
+    const avail = Math.max(220, (stage.clientWidth || 340) - 24);
     const baseVp = page.getViewport({scale:1});
-    const baseScale = Math.min(avail / baseVp.width, 1.8);
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.6);
-    const scale = baseScale * pdfState.zoom * dpr;
-    const vp = page.getViewport({scale});
+    const fitScale = Math.min(avail / baseVp.width, 1.8);
+    const cssScale = fitScale * pdfState.zoom;
+    const cssW = Math.max(1, Math.round(baseVp.width * cssScale));
+    const cssH = Math.max(1, Math.round(baseVp.height * cssScale));
+    // Render at device resolution (capped) so zoomed pages stay sharp but light.
+    let renderDpr = Math.min(window.devicePixelRatio || 1, 2);
+    const maxDim = 4096, maxArea = 5.5e6;
+    renderDpr = Math.max(0.35, Math.min(renderDpr, maxDim / cssW, maxDim / cssH, Math.sqrt(maxArea / (cssW * cssH))));
+    const vp = page.getViewport({scale: cssScale * renderDpr});
     const canvas = $('pdfCanvas');
     const ctx = canvas.getContext('2d', {alpha:false});
     if(pdfState.task){ try{ pdfState.task.cancel(); }catch(e){} }
-    canvas.width = Math.ceil(vp.width);
-    canvas.height = Math.ceil(vp.height);
-    canvas.style.width = Math.round(vp.width / dpr) + 'px';
-    canvas.style.height = Math.round(vp.height / dpr) + 'px';
+    canvas.width = Math.max(1, Math.ceil(vp.width));
+    canvas.height = Math.max(1, Math.ceil(vp.height));
+    canvas.style.width = cssW + 'px';
+    canvas.style.height = cssH + 'px';
     canvas.style.display='block';
     pdfState.task = page.render({canvasContext:ctx, viewport:vp});
     await pdfState.task.promise;
+    if(seq !== pdfState.seq) return;
+    pdfState.stageW = stage.clientWidth;
     $('pdfPageInfo').textContent = pdfState.page.toLocaleString('fa-IR') + ' / ' + pdfState.total.toLocaleString('fa-IR');
+    $('pdfPrev').disabled = pdfState.page <= 1;
+    $('pdfNext').disabled = pdfState.page >= pdfState.total;
+    pdfZoomLabel();
+    if(!keepScroll && pdfState.zoom <= 1.001) stage.scrollLeft = 0;
     $('pdfLoading').style.display='none';
     $('pdfError').style.display='none';
     $('pdfFrameWrap').style.display='none';
-    $('pdfControls').style.display='flex';
+    pdfSetControls(true);
   }catch(err){
     if(err && err.name === 'RenderingCancelledException') return;
+    if(seq !== pdfState.seq) return;
     showPdfError('نمایش این صفحه ممکن نشد: ' + (err && err.message ? err.message : 'خطای ناشناخته'), pdfState.url);
   }
 }
@@ -801,18 +861,25 @@ function pdfStep(d){
 }
 function pdfZoom(d){
   if(!pdfState.doc) return;
-  pdfState.zoom = Math.max(0.6, Math.min(2.4, +(pdfState.zoom + d).toFixed(2)));
-  renderPdfPage();
+  pdfState.zoom = Math.max(PDF_MIN_ZOOM, Math.min(PDF_MAX_ZOOM, +(pdfState.zoom + d).toFixed(2)));
+  renderPdfPage({keepScroll:false});
+}
+function pdfResetZoom(){
+  if(!pdfState.doc || pdfState.zoom === 1) return;
+  pdfState.zoom = 1;
+  renderPdfPage({keepScroll:false});
 }
 async function loadPdfViewer(candidates, displayName){
   // reset previous document
   if(pdfState.loadingTask){ try{ pdfState.loadingTask.destroy(); }catch(e){} }
   if(pdfState.task){ try{ pdfState.task.cancel(); }catch(e){} }
-  pdfState.doc=null; pdfState.page=1; pdfState.total=0; pdfState.zoom=1;
+  pdfState.seq++;
+  pdfState.doc=null; pdfState.page=1; pdfState.total=0; pdfState.zoom=1; pdfState.stageW=0;
   $('pdfCanvas').style.display='none';
   $('pdfError').style.display='none';
   $('pdfFrameWrap').style.display='none';
-  $('pdfControls').style.display='none';
+  pdfSetControls(false);
+  pdfZoomLabel();
   $('pdfLoading').style.display='block';
   $('pdfLoading').textContent = 'در حال بارگذاری جزوه از اینترنت...';
   const list = [...new Set((candidates||[]).filter(Boolean))];
@@ -1191,11 +1258,36 @@ document.addEventListener('dragstart', e=>{
   if(e.target && (e.target.id==='pdfCanvas' || e.target.closest && e.target.closest('#pdfStage'))) e.preventDefault();
 });
 
+// Mobile: swipe left/right on the stage to flip pages (only while not zoomed in).
+(function(){
+  const stage = document.getElementById('pdfStage');
+  if(!stage || !('ontouchstart' in window)) return;
+  let t0 = null;
+  stage.addEventListener('touchstart', e=>{
+    if(e.touches.length !== 1){ t0 = null; return; }
+    const t = e.touches[0];
+    t0 = { x:t.clientX, y:t.clientY, t:Date.now() };
+  }, {passive:true});
+  stage.addEventListener('touchend', e=>{
+    if(!t0 || !pdfState.doc || pdfState.zoom > 1.01){ t0 = null; return; }
+    const t = e.changedTouches && e.changedTouches[0];
+    if(!t){ t0 = null; return; }
+    const dx = t.clientX - t0.x, dy = t.clientY - t0.y, dt = Date.now() - t0.t;
+    t0 = null;
+    if(dt > 650 || Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+    if(dx < 0) pdfStep(1); else pdfStep(-1); // RTL: swipe to the left reveals the next page
+  }, {passive:true});
+})();
+
 document.addEventListener('DOMContentLoaded', ()=>{ init(); attachRipples();
   if(!state.low){
     document.querySelectorAll('.nav button').forEach((b,i)=>{ b.style.animationDelay=(i*55)+'ms'; b.classList.add('nav-enter'); });
   }
-  let _rz; window.addEventListener('resize', ()=>{ clearTimeout(_rz); _rz=setTimeout(()=>{ if(pdfState.doc) renderPdfPage(); }, 220); }); });
+  let _rz; window.addEventListener('resize', ()=>{ clearTimeout(_rz); _rz=setTimeout(()=>{
+    if(!pdfState.doc) return;
+    const w = $('pdfStage').clientWidth;
+    if(Math.abs(w - pdfState.stageW) > 2) renderPdfPage({keepScroll:true}); // ignore mobile URL-bar height changes
+  }, 200); }); });
   </script>
 </body>
 </html>
